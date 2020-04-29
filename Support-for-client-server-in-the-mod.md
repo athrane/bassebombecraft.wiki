@@ -2,9 +2,15 @@
 # Client code
 All client code are located in the packages `bassebombecraft.client.*`
 
+## usage of the @OnlyIn(Dist.CLIENT) annotation.
+The annotation is only used in items in the addInformation(..) method.
+See issue #748 for additional info.
+
 # Sided proxyies
 A proxy `ServerProxy` is implemented for the physical server.
 A proxy `ClientProxy` is implemented for the physical client.
+
+
 
 # Respositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). Availability of repositories:
