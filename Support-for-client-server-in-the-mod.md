@@ -1,4 +1,7 @@
 
+# Client code
+All client code are located in the packages bassebombecraft.client.*
+
 # Sided proxyies
 A proxy `ServerProxy` is implemented for the physical server.
 A proxy `ClientProxy` is implemented for the physical client.
