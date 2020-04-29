@@ -1,6 +1,6 @@
 
 # Client code
-All client code are located in the packages `bassebombecraft.client.*`
+All client code is located in the packages `bassebombecraft.client.*`
 
 ## Usage of the @OnlyIn(Dist.CLIENT) annotation
 The annotation is only used in items in the addInformation(..) method.
