@@ -2,7 +2,7 @@
 # Client code
 All client code are located in the packages `bassebombecraft.client.*`
 
-## usage of the @OnlyIn(Dist.CLIENT) annotation.
+## Usage of the @OnlyIn(Dist.CLIENT) annotation
 The annotation is only used in items in the addInformation(..) method.
 See issue #748 for additional info.
 
