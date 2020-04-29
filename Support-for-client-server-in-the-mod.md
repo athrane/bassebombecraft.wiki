@@ -10,9 +10,7 @@ See issue #748 for additional info.
 A proxy `ServerProxy` is implemented for the physical server.
 A proxy `ClientProxy` is implemented for the physical client.
 
-
-
-# Respositories
+# Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). Availability of repositories:
 
 ###  NetworkChannelHelper
