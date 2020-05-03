@@ -5,7 +5,7 @@ All client code is located in the packages `bassebombecraft.client.*`
 ## Usage of the @OnlyIn(Dist.CLIENT) annotation
 The annotation isn't to scrub client classes from the server. This is handled through controlled class loading.
 
-The annotation is only used in items in the 'addInformation(..)' method.
+The annotation is only used in items in the `addInformation(..)` method.
 See issue #748 for additional info.
 
 # Sided proxyies
