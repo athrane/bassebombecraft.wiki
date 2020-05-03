@@ -10,6 +10,18 @@ See issue #748 for additional info.
 A proxy `ServerProxy` is implemented for the physical server.
 A proxy `ClientProxy` is implemented for the physical client.
 
+## Registration of client rendering classes
+
+The method `Proxy.setupClientSideRendering(..)` defines a method for registration of client renderers.
+The the method throws an exception if invoke in the class `ServerProxy`.
+The `ClientProxy.setupClientSideRendering(..)` implements registration of client renderers. Example:
+`@Override`
+`public void setupClientSideRendering() throws UnsupportedOperationException {`
+  `...`
+  `EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);`
+`}`
+
+
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). Availability of repositories:
 
