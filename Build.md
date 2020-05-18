@@ -17,7 +17,8 @@ The pipeline consists of these steps:
 * **Build of the mod jars**. Both a client and server version is built.
 * **Creation of a Minecraft server container**. A Docker image is created with a Minecraft server and the server version of the mod. The image is derived from the [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server) container. The image is published to DockerHub by the name: [bassebombecraft/minecraft](https://hub.docker.com/r/bassebombecraft/minecraft).
 * **Test of the mod**. The container is started and mod is subjected to tests. Currently the only implicit test is that the container can start up without class loading errors.
-* **Creation of a release**. A draft GitHub release is created with both the client and server 
+* **Creation of a release**. A draft GitHub release is created with both the client and server version o the mod.
+* **Static code analysis**. SonarCube is used to do an analysis of the source code. The result is published to [SonarCloud](https://sonarcloud.io/dashboard?id=athrane_bassebombecraft).
 
 
 For more info, the pipeline is implemented in the file:
