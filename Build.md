@@ -9,15 +9,14 @@ to include these 3. party libraries within the generated jar file:
 
 See Issue #693 for additional information.
 
-# CI
+# Build pipeline
 
 A build pipeline is implemented using GitHub Actions.
-
 The pipeline consists of these steps:
 
 * **Build of the mod jars**. Both a client and server version is built.
-* 
-
+* **Creation of a Minecraft server container**. A Docker container is created with a Minecraft server and the mod. The container is derived from the [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server)
+container. 
 
 
 For more info, the pipeline is implemented in the file:
