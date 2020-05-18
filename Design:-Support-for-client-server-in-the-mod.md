@@ -27,7 +27,48 @@ public void setupClientSideRendering() throws UnsupportedOperationException {
 }`
 
 # Repositories
-Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). Availability of repositories:
+Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
+
+## Minecraft configurations
+Minecraft comes in three configurations that that the concept of sides supports:
+
+### Configuration 1: Physical client in multiplayer
+Physical client contains: Logical client 
+
+World values for Logical client :
+- (Field for logical side, is logical client) world.isRemote = true
+- (Field for physical side) FMLEnvironment.dist=CLIENT
+
+### Configuration 2: Physical client in singleplayer
+Physical client contains: Logical client and Logical server.
+
+World values for Logical client :
+- (Field for logical side, is logical client) world.isRemote = true
+- (Field for physical side) FMLEnvironment.dist=CLIENT
+
+World values for Logical server:
+- (Field for logical side, is logical client) world.isRemote = false
+- (Field for physical side) FMLEnvironment.dist=CLIENT
+
+### Configuration 3: Physical server in multiplayer
+Physical server contains: Logical server.
+
+World values for Logical server:
+- (Field for logical side, is logical client) world.isRemote = false
+- (Field for physical side) FMLEnvironment.dist=DEDICATED_SERVER
+
+## Minecraft configurations
+Proxies are separated by physical side (i.e. the value of FMLEnvironment.dist).
+
+### ClientProxy
+FMLEnvironment.dist=CLIENT
+Is used by configurations: 1+2
+
+### ServerProxy
+FMLEnvironment.dist=DEDICATED_SERVER
+Is used by configurations: 3
+
+## Availability of repositories
 
 ###  NetworkChannelHelper
 Used to send network packages from logical server til logical client(s).
