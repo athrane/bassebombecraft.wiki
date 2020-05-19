@@ -16,7 +16,7 @@ A proxy `ClientProxy` is implemented for the physical client.
 
 The method `Proxy.setupClientSideRendering(..)` defines a method for registration of client renderers.
 
-The method throws an exception if invoke in the class `ServerProxy`.
+The method throws an exception if it is invoked in the class `ServerProxy`.
 
 The `ClientProxy.setupClientSideRendering(..)` implements registration of client renderers. 
 Example:
