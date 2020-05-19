@@ -88,7 +88,7 @@ See #740.
 Used to calculate timing for when a task should be done.
 Is used by configurations: 1,2,3.
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy 
 
@@ -107,7 +107,7 @@ The `Proxy` supports:
 Used to store and calculate the expiry of state.
 Is used by configurations: 1,2,3.
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy 
 
@@ -126,12 +126,12 @@ The `Proxy` supports:
 Used to store particles to be rendered by the client.
 Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT).
 
-Is available by:
+Is available in:
 - ClientProxy 
 
 One instance of the duration repository is implemented.
 One for the logical client.
-The repository uses `RenderWorldLastEvent` sub classes to trigger updates.
+The repository uses `RenderWorldLastEvent` to trigger updates.
 
 The `Proxy` supports:
 * `getParticleRenderingRepository` to access the repository for the logical client. 
@@ -147,7 +147,7 @@ Two implementation of the repository:
 Used to to store state about charmed mobs
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy (if world.isRemote = false)
 
@@ -163,7 +163,7 @@ Both implementations uses the duration repository as backend.
 Used to process blocks.
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
@@ -171,14 +171,14 @@ Is available by:
 Used to process temporary blocks.
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
 ### MobCommanderRepository
 Used to store commander state.
 Is used by configurations: 2,3 (i.e. when world.isRemote = false)
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
@@ -188,7 +188,7 @@ See #745 for current lack of rendering in commit fa08adb.
 Used to store team members.
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
@@ -198,7 +198,7 @@ See #746 for current lack of rendering in commit dc158e9.
 Used to store targeted entities .
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
-Is available by:
+Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
