@@ -134,7 +134,10 @@ One for the logical client.
 The repository uses `RenderWorldLastEvent` to trigger updates.
 
 The `Proxy` supports:
-* `getParticleRenderingRepository` to access the repository for the logical client. 
+* `getParticleRenderingRepository()` to access the repository for the logical client. 
+
+The ServerProxy throws exception if method is invoked.
+
 
 The repository uses the client duration repository as backend.
 
