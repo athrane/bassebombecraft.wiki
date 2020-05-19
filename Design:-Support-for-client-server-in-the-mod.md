@@ -86,6 +86,17 @@ Is available by:
 - ServerProxy 
 - ClientProxy 
 
+Two instances of the frequency repository is implemented.
+One for the logical server and one for the logical client.
+Two instances are implemented in order to use Forge `TickEvent` to trigger updates.
+In configuration 2, both repositories are used within the physical client.
+The `ClientTickEvent` is used to update the frequency repository for the logical client.
+The `ServerTickEvent` is used to update the frequency repository for the logical server.
+
+The `Proxy` (interface) now supports:
+* The method `getServerFrequencyRepository()` to access the frequency repository for the logical server. 
+* The method `getClientFrequencyRepository()` to access the frequency repository for the logical client. 
+
 ### DurationRepository
 Used to store and calculate the expiry of state.
 Is used by configurations: 1,2,3
