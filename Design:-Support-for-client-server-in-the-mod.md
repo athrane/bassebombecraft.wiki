@@ -136,8 +136,6 @@ The repository uses `RenderWorldLastEvent` to trigger updates.
 The `Proxy` supports:
 * `getParticleRenderingRepository()` to access the repository for the logical client. 
 
-The `ServerProxy` implementation will throw an exception if the method is invoked.
-
 The repository uses the client duration repository as backend.
 
 ### CharmedMobsRepository
