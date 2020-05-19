@@ -96,8 +96,8 @@ The `ClientTickEvent` is used to update the frequency repository for the logical
 The `ServerTickEvent` is used to update the frequency repository for the logical server.
 
 The `Proxy` now supports:
-* `getServerFrequencyRepository()` to access the frequency repository for the logical server. 
-* `getClientFrequencyRepository()` to access the frequency repository for the logical client. 
+* `getServerFrequencyRepository()` to access the repository for the logical server. 
+* `getClientFrequencyRepository()` to access the repository for the logical client. 
 
 ### DurationRepository
 Used to store and calculate the expiry of state.
@@ -106,6 +106,19 @@ Is used by configurations: 1,2,3.
 Is available by:
 - ServerProxy 
 - ClientProxy 
+
+Two instances of the duration repository is implemented.
+One for the logical server and one for the logical client.
+Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
+In configuration 2, both repositories are used within the physical client.
+The `ClientTickEvent` is used to update the duration repository for the logical client.
+The `ServerTickEvent` is used to update the duration repository for the logical server.
+
+The `Proxy` now supports:
+* `getServerDurationRepository()` to access the repository for the logical server. 
+* `getClientDurationRepository()` to access the repository for the logical client. 
+
+
 
 ### ParticleRenderingRepository
 Used to store particles to be rendered.
