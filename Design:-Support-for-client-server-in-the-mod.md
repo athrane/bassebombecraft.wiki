@@ -24,8 +24,10 @@ Example:
 
 `@Override
 public void setupClientSideRendering() throws UnsupportedOperationException {
+
   ...
   EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);
+
 }`
 
 # Repositories
@@ -97,7 +99,7 @@ In configuration 2, both repositories are used within the physical client.
 The `ClientTickEvent` is used to update the frequency repository for the logical client.
 The `ServerTickEvent` is used to update the frequency repository for the logical server.
 
-The `Proxy` now supports:
+The `Proxy` supports:
 * `getServerFrequencyRepository()` to access the repository for the logical server. 
 * `getClientFrequencyRepository()` to access the repository for the logical client. 
 
@@ -116,20 +118,25 @@ In configuration 2, both repositories are used within the physical client.
 The `ClientTickEvent` is used to update the duration repository for the logical client.
 The `ServerTickEvent` is used to update the duration repository for the logical server.
 
-The `Proxy` now supports:
+The `Proxy` supports:
 * `getServerDurationRepository()` to access the repository for the logical server. 
 * `getClientDurationRepository()` to access the repository for the logical client. 
 
-
-
 ### ParticleRenderingRepository
-Used to store particles to be rendered.
+Used to store particles to be rendered by the client.
 Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT).
 
 Is available by:
 - ClientProxy 
 
-Uses the duration repository as backend.
+One instance of the duration repository is implemented.
+One for the logical client.
+The repository uses `RenderWorldLastEvent` sub classes to trigger updates.
+
+The `Proxy` supports:
+* `getParticleRenderingRepository` to access the repository for the logical client. 
+
+The repository uses the client duration repository as backend.
 
 ### CharmedMobsRepository
 Two implementation of the repository:
