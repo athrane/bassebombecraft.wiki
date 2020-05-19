@@ -19,7 +19,9 @@ The method `Proxy.setupClientSideRendering(..)` defines a method for registratio
 The method throws an exception if it is invoked in the class `ServerProxy`.
 
 The `ClientProxy.setupClientSideRendering(..)` implements registration of client renderers. 
+
 Example:
+
 `@Override
 public void setupClientSideRendering() throws UnsupportedOperationException {
   ...
