@@ -140,10 +140,10 @@ The repository uses the client duration repository as backend.
 
 ### CharmedMobsRepository
 Two implementation of the repository:
-* ServerSideCharmedMobsRepository 
-* ClientSideCharmedMobsRepository
+* ServerCharmedMobsRepository 
+* ClientCharmedMobsRepository
 
-#### ServerSideCharmedMobsRepository
+#### ServerCharmedMobsRepository
 Used to to store state about charmed mobs
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
@@ -151,13 +151,15 @@ Is available in:
 - ServerProxy 
 - ClientProxy (if world.isRemote = false)
 
-#### ClientSideCharmedMobsRepository
-Used to store a bit information about charmed mobs to support rendering.
+The repository uses the server duration repository as backend.
+
+#### ClientCharmedMobsRepository
+Used to store a bit information about charmed mobs to support rendering in the HUD item.
 Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT)
 Is available by:
 - ClientProxy (if world.isRemote = true)
 
-Both implementations uses the duration repository as backend.
+The repository uses the client duration repository as backend.
 
 ### BlockDirectivesRepository
 Used to process blocks.
