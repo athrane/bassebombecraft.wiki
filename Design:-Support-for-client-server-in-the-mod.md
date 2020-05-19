@@ -72,7 +72,8 @@ Is used by configurations: 3
 
 ###  NetworkChannelHelper
 Used to send network packages from logical server til logical client(s).
-Is used by configurations: 2,3 (i.e. when world.isRemote = false)
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
 Is available by:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
@@ -81,7 +82,8 @@ See #740.
 
 ### FrequencyRepository
 Used to calculate timing for when a task should be done.
-Is used by configurations: 1,2,3
+Is used by configurations: 1,2,3.
+
 Is available by:
 - ServerProxy 
 - ClientProxy 
@@ -99,14 +101,16 @@ The `Proxy` (interface) now supports:
 
 ### DurationRepository
 Used to store and calculate the expiry of state.
-Is used by configurations: 1,2,3
+Is used by configurations: 1,2,3.
+
 Is available by:
 - ServerProxy 
 - ClientProxy 
 
 ### ParticleRenderingRepository
 Used to store particles to be rendered.
-Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT)
+Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT).
+
 Is available by:
 - ClientProxy 
 
@@ -119,7 +123,8 @@ Two implementation of the repository:
 
 #### ServerSideCharmedMobsRepository
 Used to to store state about charmed mobs
-Is used by configurations: 2,3 (i.e. when world.isRemote = false)
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
 Is available by:
 - ServerProxy 
 - ClientProxy (if world.isRemote = false)
@@ -134,14 +139,16 @@ Both implementations uses the duration repository as backend.
 
 ### BlockDirectivesRepository
 Used to process blocks.
-Is used by configurations: 2,3 (i.e. when world.isRemote = false)
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
 Is available by:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
 ### TemporaryBlockRepository
 Used to process temporary blocks.
-Is used by configurations: 2,3 (i.e. when world.isRemote = false)
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
 Is available by:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
@@ -157,17 +164,18 @@ See #745 for current lack of rendering in commit fa08adb.
 
 ### TeamRepository
 Used to store team members.
-Is used by configurations: 2,3 (i.e. when world.isRemote = false)
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
 Is available by:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
 See #746 for current lack of rendering in commit dc158e9.
 
-
 ### TargetRepository
 Used to store targeted entities .
-Is used by configurations: 2,3 (i.e. when world.isRemote = false)
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
 Is available by:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
