@@ -3,14 +3,26 @@
 All client code is located in the packages `bassebombecraft.client.*`
 
 ## Usage of the @OnlyIn(Dist.CLIENT) annotation
-The annotation isn't to scrub client classes from the server. This is handled through controlled class loading.
+The annotation isn't used to scrub client classes from the server. This is handled through controlled class loading.
 
 The annotation is only used in items in the `addInformation(..)` method.
 See issue #748 for additional info.
 
 # Sided proxyies
-A proxy `ServerProxy` is implemented for the physical server.
+Proxies are separated by physical side (i.e. the value of FMLEnvironment.dist).
+
+## ClientProxy
 A proxy `ClientProxy` is implemented for the physical client.
+
+FMLEnvironment.dist=CLIENT
+Is used by configurations: 1+2
+
+## ServerProxy
+A proxy `ServerProxy` is implemented for the physical server.
+
+FMLEnvironment.dist=DEDICATED_SERVER
+Is used by configurations: 3
+
 
 ## Registration of client rendering classes
 
@@ -60,17 +72,6 @@ Physical server contains: Logical server.
 World values for Logical server:
 - (Field for logical side, is logical client) world.isRemote = false
 - (Field for physical side) FMLEnvironment.dist=DEDICATED_SERVER
-
-## Minecraft configurations
-Proxies are separated by physical side (i.e. the value of FMLEnvironment.dist).
-
-### ClientProxy
-FMLEnvironment.dist=CLIENT
-Is used by configurations: 1+2
-
-### ServerProxy
-FMLEnvironment.dist=DEDICATED_SERVER
-Is used by configurations: 3
 
 ## Availability of repositories
 
