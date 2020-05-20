@@ -23,6 +23,11 @@ A proxy `ServerProxy` is implemented for the physical server.
 FMLEnvironment.dist=DEDICATED_SERVER
 Is used by configurations: 3
 
+## Usage of the @OnlyIn(Dist.CLIENT) annotation
+The annotation isn't used to scrub client classes from the server. This is handled through controlled class loading.
+## Usage of the @OnlyIn(Dist.CLIENT) annotation
+The annotation isn't used to scrub client classes from the server. This is handled through controlled class loading.
+
 
 ## Registration of client rendering classes
 
