@@ -8,7 +8,10 @@ The annotation isn't used to scrub client classes from the server. This is handl
 The annotation is only used in items in the `addInformation(..)` method.
 See issue #748 for additional info.
 
-# Sided proxyies
+## Usage of the @Mod.EventBusSubscriber(Dist.CLIENT) annotation
+The annotation is used to limit registration of certain event handlers to its designated side.
+
+# Proxyies for client and server
 Proxies are separated by physical side (i.e. the value of FMLEnvironment.dist).
 
 ## ClientProxy
