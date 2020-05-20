@@ -49,8 +49,18 @@ public void setupClientSideRendering() throws UnsupportedOperationException {
 ## ParticleRenderingEventHandler
 Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
 implements spawning of particles in the world.
+Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
-Is registered client side only using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
+## FrequencyEventHandler
+Class `bassebombecraft.client.event.frequency.FrequencyEventHandler` 
+implements update of the client frequency repository.
+Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
+
+## DurationEventHandler
+Class `bassebombecraft.client.event.duration.DurationEventHandler` 
+implements update of the client duration repository.
+Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
+
 
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
