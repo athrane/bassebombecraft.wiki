@@ -31,7 +31,6 @@ The annotation isn't used to scrub client classes from the server. This is handl
 ## Usage of the @OnlyIn(Dist.CLIENT) annotation
 The annotation isn't used to scrub client classes from the server. This is handled through controlled class loading.
 
-
 ## Registration of client rendering classes
 
 The method `Proxy.setupClientSideRendering(..)` defines a method for registration of client renderers.
@@ -49,6 +48,14 @@ public void setupClientSideRendering() throws UnsupportedOperationException {
   EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);
 
 }`
+
+# Event handlers
+
+## ParticleRenderingEventHandler
+Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
+implements spawning of particles in the world.
+
+Is registered client side only using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
