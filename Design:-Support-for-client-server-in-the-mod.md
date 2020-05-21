@@ -174,11 +174,10 @@ Is available in:
 - ServerProxy 
 - ClientProxy (if world.isRemote = false)
 
-Two instances of the repository is implemented.
-One for the logical server and one for the logical client.
-In configuration 2, both repositories are used within the physical client.
+One instance of the repository is implemented.
+One for the logical server.
 
-The `Proxy` supports `getServerCharmedMobsRepository()` to access the repository for the logical server and logical client. 
+The `Proxy` supports `getServerCharmedMobsRepository()` to access the repository for the logical server.
 
 The repository uses the server duration repository as backend.
 
