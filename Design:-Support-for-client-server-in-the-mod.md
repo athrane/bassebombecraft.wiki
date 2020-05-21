@@ -191,7 +191,7 @@ Is available in:
 One instances of the repository is implemented.
 One for the logical client.
 
-The `Proxy` supports `getClientCharmedMobsRepository()` to access the repository for the logical server and logical client. 
+The `Proxy` supports `getClientCharmedMobsRepository()` to access the repository for the logical client. 
 
 The repository uses the client duration repository as backend.
 
@@ -207,7 +207,7 @@ One instances of the repository is implemented.
 One for the logical server.
 The `ServerTickEvent` is used to update the repository for the logical server.
 
-The `Proxy` supports `getServerBlockDirectivesRepository()` to access the repository for the logical server and logical client. 
+The `Proxy` supports `getServerBlockDirectivesRepository()` to access the repository for the logical server. 
 
 ### TemporaryBlockRepository
 Used to process temporary blocks.
