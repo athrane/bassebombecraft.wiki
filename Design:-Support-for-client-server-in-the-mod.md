@@ -36,13 +36,13 @@ The `ClientProxy.setupClientSideRendering(..)` implements registration of client
 
 Example:
 
-`@Override
-public void setupClientSideRendering() throws UnsupportedOperationException {
+`@Override`
+`public void setupClientSideRendering() throws UnsupportedOperationException {`
 
-  ...
-  EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);
+  `...`
+  `EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);`
 
-}`
+`}`
 
 # Event handlers
 
@@ -61,6 +61,9 @@ Class `bassebombecraft.client.event.duration.DurationEventHandler`
 implements update of the client duration repository.
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
+## ProcessBlockDirectivesEventHandler
+Class `bassebombecraft.event.block.ProcessBlockDirectivesEventHandler` 
+implements processing of BlockDirectives and spawning of particles .
 
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
