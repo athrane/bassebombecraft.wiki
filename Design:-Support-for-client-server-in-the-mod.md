@@ -113,7 +113,7 @@ Is available in:
 - ServerProxy 
 - ClientProxy 
 
-Two instances of the frequency repository is implemented.
+Two instances of the repository is implemented.
 One for the logical server and one for the logical client.
 Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
 In configuration 2, both repositories are used within the physical client.
@@ -132,7 +132,7 @@ Is available in:
 - ServerProxy 
 - ClientProxy 
 
-Two instances of the duration repository is implemented.
+Two instances of the repository is implemented.
 One for the logical server and one for the logical client.
 Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
 In configuration 2, both repositories are used within the physical client.
@@ -150,17 +150,16 @@ Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT).
 Is available in:
 - ClientProxy 
 
-One instance of the duration repository is implemented.
+One instance of the repository is implemented.
 One for the logical client.
 The repository uses `RenderWorldLastEvent` to trigger updates.
 
-The `Proxy` supports:
-* `getParticleRenderingRepository()` to access the repository for the logical client. 
+The `Proxy` supports `getParticleRenderingRepository()` to access the repository for the logical client. 
 
 The repository uses the client duration repository as backend.
 
 ### CharmedMobsRepository
-Two implementation of the repository:
+Two implementations of the repository:
 * ServerCharmedMobsRepository 
 * ClientCharmedMobsRepository
 
@@ -172,13 +171,25 @@ Is available in:
 - ServerProxy 
 - ClientProxy (if world.isRemote = false)
 
+Two instances of the repository is implemented.
+One for the logical server and one for the logical client.
+In configuration 2, both repositories are used within the physical client.
+
+The `Proxy` supports `getServerCharmedMobsRepository()` to access the repository for the logical server and logical client. 
+
 The repository uses the server duration repository as backend.
 
 #### ClientCharmedMobsRepository
 Used to store a bit information about charmed mobs to support rendering in the HUD item.
 Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT)
-Is available by:
+
+Is available in:
 - ClientProxy (if world.isRemote = true)
+
+One instances of the repository is implemented.
+One for the logical client.
+
+The `Proxy` supports `getClientCharmedMobsRepository()` to access the repository for the logical server and logical client. 
 
 The repository uses the client duration repository as backend.
 
