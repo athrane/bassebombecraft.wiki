@@ -204,6 +204,12 @@ Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
+One instances of the repository is implemented.
+One for the logical server.
+The `ServerTickEvent` is used to update the repository for the logical server.
+
+The `Proxy` supports `getServerBlockDirectivesRepository()` to access the repository for the logical server and logical client. 
+
 ### TemporaryBlockRepository
 Used to process temporary blocks.
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
