@@ -49,21 +49,26 @@ Example:
 ## ParticleRenderingEventHandler
 Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
 implements spawning of particles in the world.
+
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
 ## FrequencyEventHandler
 Class `bassebombecraft.client.event.frequency.FrequencyEventHandler` 
 implements update of the client frequency repository.
+
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
 ## DurationEventHandler
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
 implements update of the client duration repository.
+
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
 ## ProcessBlockDirectivesEventHandler
 Class `bassebombecraft.event.block.ProcessBlockDirectivesEventHandler` 
 implements processing of BlockDirectives and spawning of particles .
+
+
 
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
@@ -201,7 +206,7 @@ Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
 Is available in:
 - ServerProxy 
-- ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
+- ClientProxy (if world.isRemote = false)
 
 One instances of the repository is implemented.
 One for the logical server.
