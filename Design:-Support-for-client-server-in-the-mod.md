@@ -46,6 +46,16 @@ Example:
 
 # Event handlers
 
+## CharmedMobEventHandler (logical server)
+Class `bassebombecraft.event.charm.CharmedMobEventHandler` 
+implements management charmed mobs:
+* removal on death 
+* rendering of particles 
+
+The `LivingUpdateEvent` is used to update the handler for particles.
+The `LivingDeathEvent` is used to update the handler for removal on death.
+The handler only executes update logic if the event is received at the logical server.
+
 ## DurationEventHandler (client)
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
 implements update of the client duration repository.
