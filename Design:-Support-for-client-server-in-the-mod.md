@@ -58,6 +58,16 @@ implements update of the client frequency repository.
 
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
+The `ClientTickEvent` is used to update the handler, to update client frequency repository.
+
+## FrequencyEventHandler
+Class `bassebombecraft.event.frequency.FrequencyEventHandler` 
+implements update of the server frequency repository.
+
+Is registered as client/serer side only.
+
+The `ServerTickEvent` is used to update the handler, to update server frequency repository.
+
 ## DurationEventHandler
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
 implements update of the client duration repository.
