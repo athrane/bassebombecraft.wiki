@@ -54,6 +54,7 @@ implements management charmed mobs:
 
 The `LivingUpdateEvent` is used to update the handler for particles.
 The `LivingDeathEvent` is used to update the handler for removal on death.
+
 The handler only executes update logic if the event is received at the logical server.
 
 ## DurationEventHandler (client)
@@ -103,6 +104,21 @@ Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler`
 implements processing of temporary BlockDirectives.
 
 The `ServerTickEvent` is used to update the handler.
+
+## TargetEventHandler (logical server)
+Class `bassebombecraft.event.entity.target.TargetEventHandler` 
+implements management of targeted mobs:
+* removal on death 
+* clearing of the repository if the dead entity is a player (i.e. commander).
+* add entity as commander target if it attacks a player
+* add and removal of commanders
+
+The `LivingDeathEvent` is used to update the handler for removal on death (of both entity and commander).
+The `AttackEntityEvent` is used to update the handler for addition of target.
+The `PlayerLoggedInEvent` is used to update the handler for addition of commander.
+The `PlayerLoggedOutEvent` is used to update the handler for removal of commander.
+
+The handler only executes update logic if the event is received at the logical server.
 
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
@@ -271,6 +287,20 @@ Is available in:
 
 See #745 for current lack of rendering in commit fa08adb.
 
+### TargetRepository
+Used to store targeted entities.
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+
+Is available in:
+- ServerProxy 
+- ClientProxy (if world.isRemote = false)
+
+One instances of the repository is implemented.
+One for the logical server.
+The repository is updated by the TargetEventHandler.
+
+The `Proxy` supports `getServerTargetRepository()` to access the repository for the logical server. 
+
 ### TeamRepository
 Used to store team members.
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
@@ -281,14 +311,5 @@ Is available in:
 
 See #746 for current lack of rendering in commit dc158e9.
 
-### TargetRepository
-Used to store targeted entities .
-Is used by configurations: 2,3 (i.e. when world.isRemote = false).
-
-Is available in:
-- ServerProxy 
-- ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
-
-See #747 for current lack of rendering in commit dc158e9.
 
 
