@@ -252,7 +252,7 @@ One for the logical server and one for the logical client.
 Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
 In configuration 2, both repositories are used within the physical client.
 The repository is updated by the client `DurationEventHandler` for the logical client.
-The repository is updated by the server`DurationEventHandler` for the logical server.
+The repository is updated by the server `DurationEventHandler` for the logical server.
 
 The `Proxy` supports:
 * `getServerDurationRepository()` to access the repository for the logical server. 
@@ -286,7 +286,7 @@ One for the logical server and one for the logical client.
 Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
 In configuration 2, both repositories are used within the physical client.
 The repository is updated by the client `FrequencyEventHandler` for the logical client.
-The repository is updated by the server`FrequencyEventHandler` for the logical server.
+The repository is updated by the server `FrequencyEventHandler` for the logical server.
 
 The `Proxy` supports:
 * `getServerFrequencyRepository()` to access the repository for the logical server. 
@@ -299,7 +299,14 @@ Is available in:
 - ServerProxy 
 - ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
 
-See #745 for current lack of rendering in commit fa08adb.
+One instances of the repository is implemented.
+One for the logical server.
+
+The repository is updated by the ..... TODO...
+
+The `Proxy` supports `getServerMobCommanderRepository()` to access the repository for the logical server. 
+
+TODO: See #745 for current lack of rendering in commit fa08adb.
 
 ### TargetRepository
 Used to store targeted entities.
@@ -311,9 +318,11 @@ Is available in:
 
 One instances of the repository is implemented.
 One for the logical server.
-The repository is updated by the server`TargetEventHandler` for the logical server.
+The repository is updated by the server `TargetEventHandler` for the logical server.
 
 The `Proxy` supports `getServerTargetRepository()` to access the repository for the logical server. 
+
+TODO: See #XXXX for current lack of rendering in commit fa08adb.
 
 ### TeamRepository
 Used to store team members.
@@ -325,11 +334,8 @@ Is available in:
 
 One instances of the repository is implemented.
 One for the logical server.
-The repository is updated by the server`TeamEventHandler` for the logical server.
+The repository is updated by the server `TeamEventHandler` for the logical server.
 
 The `Proxy` supports `getServerTeamRepository()` to access the repository for the logical server. 
 
-See #746 for current lack of rendering in commit dc158e9.
-
-
-
+TODO: See #746 for current lack of rendering in commit dc158e9.
