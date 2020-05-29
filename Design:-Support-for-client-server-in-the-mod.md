@@ -66,8 +66,11 @@ Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIEN
 
 ## ProcessBlockDirectivesEventHandler
 Class `bassebombecraft.event.block.ProcessBlockDirectivesEventHandler` 
-implements processing of BlockDirectives and spawning of particles .
+implements processing of BlockDirectives and spawning of particles.
 
+## TemporaryBlockEventHandler
+Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler` 
+implements processing of temporary BlockDirectives.
 
 
 # Repositories
@@ -220,7 +223,13 @@ Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
 Is available in:
 - ServerProxy 
-- ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
+- ClientProxy (if world.isRemote = false)
+
+One instances of the repository is implemented.
+One for the logical server.
+The `ServerTickEvent` is used to update the repository for the logical server.
+
+The `Proxy` supports `getServerTemporaryBlockDirectivesRepository()` to access the repository for the logical server. 
 
 ### MobCommanderRepository
 Used to store commander state.
