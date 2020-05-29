@@ -147,58 +147,33 @@ Is available by:
 
 See #740.
 
-### FrequencyRepository
-Used to calculate timing for when a task should be done.
-Is used by configurations: 1,2,3.
+### BlockDirectivesRepository
+Used to process blocks.
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
 Is available in:
 - ServerProxy 
-- ClientProxy 
+- ClientProxy (if world.isRemote = false)
 
-Two instances of the repository is implemented.
-One for the logical server and one for the logical client.
-Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
-In configuration 2, both repositories are used within the physical client.
-The `ClientTickEvent` is used to update the frequency repository for the logical client.
-The `ServerTickEvent` is used to update the frequency repository for the logical server.
+One instances of the repository is implemented.
+One for the logical server.
+The `ServerTickEvent` is used to update the repository for the logical server.
 
-The `Proxy` supports:
-* `getServerFrequencyRepository()` to access the repository for the logical server. 
-* `getClientFrequencyRepository()` to access the repository for the logical client. 
+The `Proxy` supports `getServerBlockDirectivesRepository()` to access the repository for the logical server. 
 
-### DurationRepository
-Used to store and calculate the expiry of state.
-Is used by configurations: 1,2,3.
+### TemporaryBlockRepository
+Used to process temporary blocks.
+Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
 Is available in:
 - ServerProxy 
-- ClientProxy 
+- ClientProxy (if world.isRemote = false)
 
-Two instances of the repository is implemented.
-One for the logical server and one for the logical client.
-Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
-In configuration 2, both repositories are used within the physical client.
-The `ClientTickEvent` is used to update the duration repository for the logical client.
-The `ServerTickEvent` is used to update the duration repository for the logical server.
+One instances of the repository is implemented.
+One for the logical server.
+The `ServerTickEvent` is used to update the repository for the logical server.
 
-The `Proxy` supports:
-* `getServerDurationRepository()` to access the repository for the logical server. 
-* `getClientDurationRepository()` to access the repository for the logical client. 
-
-### ParticleRenderingRepository
-Used to store particles to be rendered by the client.
-Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT).
-
-Is available in:
-- ClientProxy 
-
-One instance of the repository is implemented.
-One for the logical client.
-The repository uses `RenderWorldLastEvent` to trigger updates.
-
-The `Proxy` supports `getClientParticleRenderingRepository()` to access the repository for the logical client. 
-
-The repository uses the client duration repository as backend.
+The `Proxy` supports `getServerTemporaryBlockDirectivesRepository()` to access the repository for the logical server. 
 
 ### CharmedMobsRepository
 Two implementations of the repository:
@@ -234,33 +209,58 @@ The `Proxy` supports `getClientCharmedMobsRepository()` to access the repository
 
 The repository uses the client duration repository as backend.
 
-### BlockDirectivesRepository
-Used to process blocks.
-Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+### DurationRepository
+Used to store and calculate the expiry of state.
+Is used by configurations: 1,2,3.
 
 Is available in:
 - ServerProxy 
-- ClientProxy (if world.isRemote = false)
+- ClientProxy 
 
-One instances of the repository is implemented.
-One for the logical server.
-The `ServerTickEvent` is used to update the repository for the logical server.
+Two instances of the repository is implemented.
+One for the logical server and one for the logical client.
+Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
+In configuration 2, both repositories are used within the physical client.
+The `ClientTickEvent` is used to update the duration repository for the logical client.
+The `ServerTickEvent` is used to update the duration repository for the logical server.
 
-The `Proxy` supports `getServerBlockDirectivesRepository()` to access the repository for the logical server. 
+The `Proxy` supports:
+* `getServerDurationRepository()` to access the repository for the logical server. 
+* `getClientDurationRepository()` to access the repository for the logical client. 
 
-### TemporaryBlockRepository
-Used to process temporary blocks.
-Is used by configurations: 2,3 (i.e. when world.isRemote = false).
+### ParticleRenderingRepository
+Used to store particles to be rendered by the client.
+Is used by configurations: 1,2 (i.e. when FMLEnvironment.dist=CLIENT).
+
+Is available in:
+- ClientProxy 
+
+One instance of the repository is implemented.
+One for the logical client.
+The repository uses `RenderWorldLastEvent` to trigger updates.
+
+The `Proxy` supports `getClientParticleRenderingRepository()` to access the repository for the logical client. 
+
+The repository uses the client duration repository as backend.
+
+### FrequencyRepository
+Used to calculate timing for when a task should be done.
+Is used by configurations: 1,2,3.
 
 Is available in:
 - ServerProxy 
-- ClientProxy (if world.isRemote = false)
+- ClientProxy 
 
-One instances of the repository is implemented.
-One for the logical server.
-The `ServerTickEvent` is used to update the repository for the logical server.
+Two instances of the repository is implemented.
+One for the logical server and one for the logical client.
+Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
+In configuration 2, both repositories are used within the physical client.
+The `ClientTickEvent` is used to update the frequency repository for the logical client.
+The `ServerTickEvent` is used to update the frequency repository for the logical server.
 
-The `Proxy` supports `getServerTemporaryBlockDirectivesRepository()` to access the repository for the logical server. 
+The `Proxy` supports:
+* `getServerFrequencyRepository()` to access the repository for the logical server. 
+* `getClientFrequencyRepository()` to access the repository for the logical client. 
 
 ### MobCommanderRepository
 Used to store commander state.
