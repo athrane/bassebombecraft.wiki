@@ -120,6 +120,20 @@ The `PlayerLoggedOutEvent` is used to update the handler for removal of commande
 
 The handler only executes update logic if the event is received at the logical server.
 
+## TeamEventHandler (logical server)
+Class `bassebombecraft.event.entity.team.TeamEventHandler` 
+implements management of team membership:
+* removal on death 
+* disbanding of team if the dead entity is a player (i.e. commander).
+* creation of team 
+* disbanding of team 
+
+The `LivingDeathEvent` is used to update the handler for removal on death and disbanding of team if entity is a commander
+The `PlayerLoggedInEvent` is used to update the handler for creation of team.
+The `PlayerLoggedOutEvent` is used to update the handler for disbanding of team.
+
+The handler only executes update logic if the event is received at the logical server.
+
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
 
@@ -307,7 +321,13 @@ Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
 Is available in:
 - ServerProxy 
-- ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
+- ClientProxy (if world.isRemote = false)
+
+One instances of the repository is implemented.
+One for the logical server.
+The repository is updated by the server`TeamEventHandler` for the logical server.
+
+The `Proxy` supports `getServerTeamRepository()` to access the repository for the logical server. 
 
 See #746 for current lack of rendering in commit dc158e9.
 
