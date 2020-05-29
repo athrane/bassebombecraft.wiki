@@ -173,7 +173,7 @@ Is available in:
 
 One instances of the repository is implemented.
 One for the logical server.
-The `ServerTickEvent` is used to update the repository for the logical server.
+The repository is updated by the `ProcessBlockDirectivesEventHandler` for the logical server.
 
 The `Proxy` supports `getServerBlockDirectivesRepository()` to access the repository for the logical server. 
 
@@ -187,7 +187,7 @@ Is available in:
 
 One instances of the repository is implemented.
 One for the logical server.
-The `ServerTickEvent` is used to update the repository for the logical server.
+The repository is updated by the `TemporaryBlockEventHandler` for the logical server.
 
 The `Proxy` supports `getServerTemporaryBlockDirectivesRepository()` to access the repository for the logical server. 
 
@@ -237,8 +237,8 @@ Two instances of the repository is implemented.
 One for the logical server and one for the logical client.
 Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
 In configuration 2, both repositories are used within the physical client.
-The `ClientTickEvent` is used to update the duration repository for the logical client.
-The `ServerTickEvent` is used to update the duration repository for the logical server.
+The repository is updated by the client `DurationEventHandler` for the logical client.
+The repository is updated by the server`DurationEventHandler` for the logical server.
 
 The `Proxy` supports:
 * `getServerDurationRepository()` to access the repository for the logical server. 
@@ -253,7 +253,7 @@ Is available in:
 
 One instance of the repository is implemented.
 One for the logical client.
-The repository uses `RenderWorldLastEvent` to trigger updates.
+The repository is updated by the client `ParticleRenderingEventHandler` for the logical client.
 
 The `Proxy` supports `getClientParticleRenderingRepository()` to access the repository for the logical client. 
 
@@ -271,8 +271,8 @@ Two instances of the repository is implemented.
 One for the logical server and one for the logical client.
 Two instances are implemented in order to use Forge `TickEvent` sub classes to trigger updates.
 In configuration 2, both repositories are used within the physical client.
-The `ClientTickEvent` is used to update the frequency repository for the logical client.
-The `ServerTickEvent` is used to update the frequency repository for the logical server.
+The repository is updated by the client `FrequencyEventHandler` for the logical client.
+The repository is updated by the server`FrequencyEventHandler` for the logical server.
 
 The `Proxy` supports:
 * `getServerFrequencyRepository()` to access the repository for the logical server. 
@@ -297,7 +297,7 @@ Is available in:
 
 One instances of the repository is implemented.
 One for the logical server.
-The repository is updated by the TargetEventHandler.
+The repository is updated by the server`TargetEventHandler` for the logical server.
 
 The `Proxy` supports `getServerTargetRepository()` to access the repository for the logical server. 
 
