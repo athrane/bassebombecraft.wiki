@@ -46,39 +46,45 @@ Example:
 
 # Event handlers
 
-## ParticleRenderingEventHandler
-Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
-implements spawning of particles in the world.
-
-Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
-
-## FrequencyEventHandler
-Class `bassebombecraft.client.event.frequency.FrequencyEventHandler` 
-implements update of the client frequency repository.
-
-Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
-
-The `ClientTickEvent` is used to update the handler, to update client frequency repository.
-
-## FrequencyEventHandler
-Class `bassebombecraft.event.frequency.FrequencyEventHandler` 
-implements update of the server frequency repository.
-
-Is registered as client/serer side only.
-
-The `ServerTickEvent` is used to update the handler, to update server frequency repository.
-
-## DurationEventHandler
+## DurationEventHandler (client)
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
 implements update of the client duration repository.
 
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
-## ProcessBlockDirectivesEventHandler
+The `ClientTickEvent` is used to update the handler.
+
+## DurationEventHandler (logical server)
+Class `bassebombecraft.event.duration.DurationEventHandler` 
+implements update of the server duration repository.
+
+The `ServerTickEvent` is used to update the handler.
+
+## FrequencyEventHandler (client)
+Class `bassebombecraft.client.event.frequency.FrequencyEventHandler` 
+implements update of the client frequency repository.
+
+Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
+
+The `ClientTickEvent` is used to update the handler.
+
+## FrequencyEventHandler (logical server)
+Class `bassebombecraft.event.frequency.FrequencyEventHandler` 
+implements update of the server frequency repository.
+
+The `ServerTickEvent` is used to update the handler.
+
+## ParticleRenderingEventHandler (client)
+Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
+implements spawning of particles in the world.
+
+Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
+
+## ProcessBlockDirectivesEventHandler (logical server)
 Class `bassebombecraft.event.block.ProcessBlockDirectivesEventHandler` 
 implements processing of BlockDirectives and spawning of particles.
 
-## TemporaryBlockEventHandler
+## TemporaryBlockEventHandler (logical server)
 Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler` 
 implements processing of temporary BlockDirectives.
 
