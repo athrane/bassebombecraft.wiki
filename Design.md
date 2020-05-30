@@ -57,6 +57,15 @@ The `LivingDeathEvent` is used to update the handler for removal on death.
 
 The handler only executes update logic if the event is received at the logical server.
 
+## DecreaseSizeEffectEventHandler (logical server)
+Class `bassebombecraft.event.potion.DecreaseSizeEffectEventHandler` 
+implements logic for the decrease size potion effect.
+When `PotionExpiryEvent` is received at server side then the removal of the effect is sync'ed to the client side.
+
+The `PotionExpiryEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
 ## DurationEventHandler (client)
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
 implements update of the client duration repository.
