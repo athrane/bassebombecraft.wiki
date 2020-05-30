@@ -117,6 +117,15 @@ implements processing of BlockDirectives and spawning of particles.
 
 The `ServerTickEvent` is used to update the handler.
 
+## ReceiveAggroEffectHandler (logical server)
+Class `bassebombecraft.event.potion.ReceiveAggroEffectHandler` 
+implements logic for the receive aggro potion effect.
+When `PotionExpiryEvent` is received at server side then the entity is killed if it is a decoy.
+
+The `PotionExpiryEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
 ## RespawnEventHandler (logical server)
 Class `bassebombecraft.event.item.RespawnEventHandler` 
 implements logic for the `RespawnIdolInventoryItem` which respawns any number of instances of a tagged and dead entity.
