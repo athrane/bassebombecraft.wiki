@@ -126,6 +126,15 @@ The `PotionExpiryEvent` is used to update the handler.
 
 The handler only executes update logic if the event is received at the logical server.
 
+## ReflectEffectEventHandler (logical server)
+Class `bassebombecraft.event.potion.ReflectEffectEventHandler` 
+implements logic for the reflect potion effect.
+When `LivingDamageEvent` is received at server side then damage is reflected to attacker.
+
+The `LivingDamageEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
 ## RespawnEventHandler (logical server)
 Class `bassebombecraft.event.item.RespawnEventHandler` 
 implements logic for the `RespawnIdolInventoryItem` which respawns any number of instances of a tagged and dead entity.
