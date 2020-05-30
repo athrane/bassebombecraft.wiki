@@ -99,6 +99,14 @@ implements processing of BlockDirectives and spawning of particles.
 
 The `ServerTickEvent` is used to update the handler.
 
+## RespawnEventHandler (logical server)
+Class `bassebombecraft.event.item.RespawnEventHandler` 
+implements logic for the `RespawnIdolInventoryItem` which respawns any number of instances of a tagged and dead entity.
+
+The `LivingDeathEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
 ## TemporaryBlockEventHandler (logical server)
 Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler` 
 implements processing of temporary BlockDirectives.
