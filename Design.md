@@ -94,6 +94,15 @@ implements update of the server frequency repository.
 
 The `ServerTickEvent` is used to update the handler.
 
+## IncreaseSizeEffectEventHandler (logical server)
+Class `bassebombecraft.event.potion.IncreaseSizeEffectEventHandler` 
+implements logic for the increase size potion effect.
+When `PotionExpiryEvent` is received at server side then the removal of the effect is sync'ed to the client side.
+
+The `PotionExpiryEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
 ## ParticleRenderingEventHandler (client)
 Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
 implements spawning of particles in the world.
