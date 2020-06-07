@@ -215,11 +215,15 @@ World values for Logical server:
 Used to send network packages from logical server til logical client(s).
 Is used by configurations: 2,3 (i.e. when world.isRemote = false).
 
-Is available by:
+Is available in:
 - ServerProxy 
-- ClientProxy (throws exception if at logical client, i.e. world.isRemote = false)
+- ClientProxy (if world.isRemote = false)
 
-See #740.
+One instances of the helper is implemented.
+One for the logical server.
+
+The `Proxy` supports `getNetworkChannel()` to access the helper for the logical server. 
+
 
 ### BlockDirectivesRepository
 Used to process blocks.
