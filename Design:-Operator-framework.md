@@ -71,7 +71,7 @@ TODO:
 Generic projectile implementation which executes embedded operator implementing the `Operator2` interface.
 
 ### Ports
-TODO:
+The ports is created when the projectile is created.
 
 # Jobs
 
