@@ -101,6 +101,8 @@ TODO:
 ### OperatorEggProjectile2
 Generic projectile implementation which executes embedded operator implementing the `Operator2` interface.
 
+The projectile can be spawned using the `ShootOperatorEggProjectile2` operator. 
+
 #### Ports
 The ports is created when the projectile is created.
 
