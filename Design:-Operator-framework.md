@@ -68,8 +68,7 @@ TODO:
 # Projectiles
 
 ## OperatorEggProjectile2
-
-Implementation of {@linkplain ProjectileItemEntity} which executes embedded operator.
+Generic projectile implementation which executes embedded operator implementing the `Operator2` interface.
 
 ### Ports
 TODO:
