@@ -8,6 +8,7 @@ Generic book implementation for execution of embedded operator implementing the 
 The operator is applied when the item is right clicked.
 
 ### Ports
+The used ports is reused for the duration of the item and updated for all invocations of the operator.
 The ports is updated with the world and the invoker entity when the item is right clicked.
 
 # Inventory items
@@ -32,12 +33,12 @@ The ports is updated with the world, the invoker entity and the target entity.
 # Composite magic
 
 ## GenericCompositeLogicItem
-
 Generic item implementation for execution of composite logic.
 The logic is applied when the item is right clicked.
 
 ### Ports
-TODO:
+The used ports is reused for the duration of the item and updated for all invocations of the operator.
+The ports is updated with the world and the player entity when the item is right clicked.
 
 ## GenericCompositeNullItem
 Generic item implementation for null composite items.
