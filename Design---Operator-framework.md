@@ -1,10 +1,37 @@
 
 
+
+# Books
+
 ## GenericRightClickedBook2
 
 Generic Book implementation for execution of operators using `Operator2`.
 
 ### Ports
+The ports is updated with the world and the invoker entity when item is right clicked.
+
+TODO:
+
+# Inventory items
+
+## ExecuteOperatorOnInvoker2
+
+Implementation of `InventoryItemActionStrategy` which executes embedded operators
+Strategy is invoked when target is invoker.
+
+### Ports
+The ports is updated with the world and the invoker entity.
+
+## ExecuteOperatorOnTarget2
+
+Implementation of `InventoryItemActionStrategy` which executes embedded operators.
+Strategy is invoked when target isn't invoker.
+
+### Ports
+The ports is updated with the world, the invoker entity and the target entity.
+
+
+# Composite magic
 
 ## GenericCompositeLogicItem
 
@@ -12,7 +39,17 @@ Generic item implementation for execution of composite logic.
 The logic is applied when the item is right clicked.
 
 ### Ports
+TODO:
 
+## GenericCompositeNullItem
+Generic item implementation for null composite items.
+The object implements no logic when the item is right clicked.
+Abstract class intended to extended by sub classes.
+
+### Ports
+TODO:
+
+# Actions
 
 ## ExecuteOperatorAsAction2
 
@@ -22,19 +59,20 @@ executes operators as action.
 ### Ports
 The used ports is reused (and thus updated) for all invocations of the operators.
 
+# Projectiles
+
 ## OperatorEggProjectile2
 
 Implementation of {@linkplain ProjectileItemEntity} which executes embedded operator.
 
 ### Ports
+TODO:
 
 
-ExecuteOperatorOnInvoker2
+## GenericBlockSpiralFillMist
+Implementation of the `RightClickedItemAction` which creates an expanding spiral (mist) with a custom effect when the mist passes a block.
+The effect is implemented by the configured strategy `BlockMistActionStrategy`.
 
-Implementation of {@linkplain InventoryItemActionStrategy} which executes
- * embedded operators.
- * 
- * Strategy is invoked when target is invoker.
- * 
- * The ports is updated with the world and the invoker entity.
+### Ports
+
 
