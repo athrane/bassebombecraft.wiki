@@ -2,8 +2,26 @@
 # Core
 
 ## Operators and ports
+An operator implements a function.
+An operator is stateless.
+An operator gets input from ports.
+An operator stores any state into one or more ports.
+
+A port contains state about execution.
 
 ## Usage of functions to access to ports
+`Function` and `BiConsumer` based functions is used within operators to access properties.
+Properties are mainly accessed from the ports but also from any object.
+
+## Execute operators in a sequence
+A set of operators can be chained together into a sequence which can be executed.
+
+## Execution results
+Operators can store the result of their execution in the ports.
+The result can either be successful or failed.
+
+## Conditional execution of operators
+If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
 
 # Usage in items
 
