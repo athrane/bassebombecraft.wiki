@@ -84,8 +84,7 @@ TODO:
 ## Actions
 
 ### ExecuteOperatorAsAction2
-Implementation of the {@linkplain RightClickedItemAction} interface which
-executes operators as action.
+Implementation of the `RightClickedItemAction` interface which executes operators as action.
 
 #### Ports
 The used ports is reused (and thus updated) for all invocations of the operators.
