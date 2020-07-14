@@ -27,3 +27,14 @@ The used ports is reused (and thus updated) for all invocations of the operators
 Implementation of {@linkplain ProjectileItemEntity} which executes embedded operator.
 
 ### Ports
+
+
+ExecuteOperatorOnInvoker2
+
+Implementation of {@linkplain InventoryItemActionStrategy} which executes
+ * embedded operators.
+ * 
+ * Strategy is invoked when target is invoker.
+ * 
+ * The ports is updated with the world and the invoker entity.
+
