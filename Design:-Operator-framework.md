@@ -20,6 +20,8 @@ A set of operators can be chained together into a sequence which can be executed
 Operators can store the result of their execution in the ports.
 The result can either be successful or failed.
 
+A use case for this is an operator which implements a conditional piece of logic to determine if the prerequisites is available for execution of operators in the sequence which updates state..
+
 ## Conditional execution of operators
 If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
 
