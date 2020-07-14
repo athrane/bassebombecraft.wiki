@@ -59,6 +59,13 @@ executes operators as action.
 ### Ports
 The used ports is reused (and thus updated) for all invocations of the operators.
 
+## GenericBlockSpiralFillMist
+Implementation of the `RightClickedItemAction` which creates an expanding spiral (mist) with a custom effect when the mist passes a block.
+The effect is implemented by the configured strategy `BlockMistActionStrategy`.
+
+### Ports
+TODO:
+
 # Projectiles
 
 ## OperatorEggProjectile2
@@ -68,11 +75,13 @@ Implementation of {@linkplain ProjectileItemEntity} which executes embedded oper
 ### Ports
 TODO:
 
+# Jobs
 
-## GenericBlockSpiralFillMist
-Implementation of the `RightClickedItemAction` which creates an expanding spiral (mist) with a custom effect when the mist passes a block.
-The effect is implemented by the configured strategy `BlockMistActionStrategy`.
+## ExecuteOperatorAsJob2
+
+Implementation of the `Job` interface which executes operators as job on each update.
 
 ### Ports
+The used ports is reused (and thus updated) for all invocations of the operators.
 
 
