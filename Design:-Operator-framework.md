@@ -7,7 +7,13 @@ An operator is stateless.
 An operator gets input from ports.
 An operator stores any state into one or more ports.
 
+An operator must implement the `Operator2` interface.
+
 A port contains state about execution.
+All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
+
+## Execution
+An operator and a ports object is executed using the `Operators2` class.
 
 ## Usage of functions to access to ports
 `Function` and `BiConsumer` based functions is used within operators to access properties.
@@ -15,6 +21,8 @@ Properties are mainly accessed from the ports but also from any object.
 
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
+
+A sequence can be created using the `Sequence2 `operator.
 
 ## Execution results
 Operators can store the result of their execution in the ports.
