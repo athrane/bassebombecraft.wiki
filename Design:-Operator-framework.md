@@ -1,5 +1,5 @@
 
-# Core
+# Introduction
 
 ## Operators and ports
 An operator implements a function.
