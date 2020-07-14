@@ -4,13 +4,11 @@
 # Books
 
 ## GenericRightClickedBook2
-
-Generic Book implementation for execution of operators using `Operator2`.
+Generic book implementation for execution of embedded operator implementing the `Operator2` interface.
+The operator is applied when the item is right clicked.
 
 ### Ports
-The ports is updated with the world and the invoker entity when item is right clicked.
-
-TODO:
+The ports is updated with the world and the invoker entity when the item is right clicked.
 
 # Inventory items
 
