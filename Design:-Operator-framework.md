@@ -22,7 +22,7 @@ Properties are mainly accessed from the ports but also from any object.
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
 
-A sequence can be created using the `Sequence2 `operator.
+A sequence can be created using the `Sequence2` operator.
 
 ## Execution results
 Operators can store the result of their execution in the ports.
