@@ -42,6 +42,8 @@ Generic book implementation for execution of embedded operator implementing the 
 The operator is applied when the item is right clicked.
 
 #### Ports
+The ports is supplied as constructor argument.
+
 The used ports is reused for the duration of the item and updated for all invocations of the operator.
 When the item is right clicked the ports is updated with:
 * The world 
@@ -115,9 +117,9 @@ The ports is configured with:
 ## Jobs
 
 ### ExecuteOperatorAsJob2
-
-Implementation of the `Job` interface which executes operators as job on each update.
+Implementation of the `Job` interface which executes an embedded operator as a job on each update.
 
 #### Ports
-The used ports is reused (and thus updated) for all invocations of the operators.
+The ports is supplied as constructor argument.
 
+The ports is reused for all invocations of the job (and thus the operator).
