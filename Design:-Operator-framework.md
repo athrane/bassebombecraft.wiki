@@ -99,7 +99,7 @@ The effect is implemented by the configured strategy `BlockMistActionStrategy`.
 
 #### Ports
 The ports is created each time the action is executed.
-A new instance is created because it is used as argument to execute the operator as a job using the `ExecuteOperatorAsJob2` class.
+A new instance is created because it is used as an argument to execute the operator as a job using the `ExecuteOperatorAsJob2` class.
 
 The ports is configured with:
 * The world
