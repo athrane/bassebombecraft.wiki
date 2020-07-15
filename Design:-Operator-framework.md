@@ -98,7 +98,13 @@ Implementation of the `RightClickedItemAction` which creates an expanding spiral
 The effect is implemented by the configured strategy `BlockMistActionStrategy`.
 
 #### Ports
-TODO:
+The ports is created each time the action is executed.
+A new instance is created because it is used as argument to execute the operator as a job using the `ExecuteOperatorAsJob2` class.
+
+The ports is configured with:
+* The world
+* A counter (for the spiral offset)
+* The (block) position of the invoking entity
 
 ## Projectiles
 
