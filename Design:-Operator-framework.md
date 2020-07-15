@@ -43,7 +43,9 @@ The operator is applied when the item is right clicked.
 
 #### Ports
 The used ports is reused for the duration of the item and updated for all invocations of the operator.
-The ports is updated with the world and the invoker entity when the item is right clicked.
+When the item is right clicked the ports is updated with:
+* The world 
+* The invoker entity 
 
 ## Inventory items
 
@@ -101,10 +103,14 @@ TODO:
 ### OperatorEggProjectile2
 Generic projectile implementation which executes embedded operator implementing the `Operator2` interface.
 
-The projectile can be spawned using the `ShootOperatorEggProjectile2` operator. 
+The `ShootOperatorEggProjectile2` operator implements logic to spawn the projectile.
 
 #### Ports
 The ports is created when the projectile is created.
+The ports is configured with:
+* The ray tracing result (from the impact event).
+* The thrower entity 
+* The world
 
 ## Jobs
 
