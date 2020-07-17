@@ -119,7 +119,6 @@ The ports is created when the projectile is created.
 The ports is configured with:
 * The ray tracing result (from the impact event).
 * The thrower entity 
-* The world
 
 ## Jobs
 
