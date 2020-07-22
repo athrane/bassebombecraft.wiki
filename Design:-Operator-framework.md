@@ -16,8 +16,48 @@ All ports are implemented by the `DefaultPorts` class which implements the `Port
 An operator and a ports object is executed using the `Operators2` class.
 
 ## Usage of functions to access to ports
-`Function` and `BiConsumer` based functions is used within operators to access properties.
-Properties are mainly accessed from the ports but also from any object.
+`Function` and `BiConsumer` based functions is used within an operator to access data.
+Data are mainly accessed from the ports but also from any object.
+
+## Usage of functions to set data
+`Function` and `BiConsumer` based functions is used within an operator to set data.
+Data are mainly set in the ports can also update any object.
+
+## Default configuration of access to ports in operators
+An operator must implement two constructors.
+
+* A constructor with an argument for each function needed by the operator to access data its required data. This is the only way an operator must access information. 
+A no-arg constructor must be implemented which implements a default set of functions to access data in the ports object. The no-arg constructor must invoke the constructor with the arguments.
+
+Example of a constructor with arguments. The constructor defines three arguments. Two arguments for function to get data. And one function to set data:
+
+`/**`
+ `* Constructor.`
+ `* `
+ `* @param fnGetInvoker        function to get invoker entity.`
+ `* @param fnGetRayTraceResult function to get ray trace result.`
+ `* @param bcSetDecoy          function to set decoy entity.`
+ `*/`
+`public SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,`
+		`Function<Ports, RayTraceResult> fnGetRayTraceResult, BiConsumer<Ports, LivingEntity> bcSetDecoy) {`
+	`this.fnGetInvoker = fnGetInvoker;`
+	`this.fnGetRayTraceResult = fnGetRayTraceResult;`
+	`this.bcSetDecoy = bcSetDecoy;`
+`}`
+
+Example of no-arg corresponding constructor:
+
+`/**`
+ `* Constructor.`
+ `* `
+ `* Instance is configured with living entity #1 as invoker from ports.`
+ `* Instance is configured with ray tracing result #1 from ports.`
+ `* Instance is configured to set created decoy as living entity #2 in the ports.`
+ `*/`
+`public SpawnDecoy2() {`
+	`this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());`
+`}`
+
 
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
