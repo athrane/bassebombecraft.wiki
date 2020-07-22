@@ -42,7 +42,7 @@ An operator should only access data from a `Ports` object using function interfa
 An operator must implement two constructors.
 
 * A constructor with an argument for each function needed by the operator to access data its required data. This is the only way an operator must access information. 
-A no-arg constructor must be implemented which implements a default set of functions to access data in the ports object. The no-arg constructor must invoke the constructor with the arguments.
+* A no-arg constructor must be implemented which implements a default set of functions to access data in the ports object. The no-arg constructor must invoke the constructor with the arguments.
 
 Example of a constructor with arguments. The constructor defines three arguments. Two arguments for function to get data. And one function to set data:
 
