@@ -15,7 +15,7 @@ All ports are implemented by the `DefaultPorts` class which implements the `Port
 ## Execution
 An operator and a ports object is executed using the `Operators2` class.
 
-## Usage of functions to access to ports
+## Usage of functions to access data
 `Function` and `BiConsumer` function interfaces are used within an operator to access data.
 
 Data are mainly accessed from the `Ports` object via the function but the function can access data from any object.
