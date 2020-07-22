@@ -31,7 +31,7 @@ A no-arg constructor must be implemented which implements a default set of funct
 
 Example of a constructor with arguments. The constructor defines three arguments. Two arguments for function to get data. And one function to set data:
 
-ublic SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,
+public SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,
 		Function<Ports, RayTraceResult> fnGetRayTraceResult, BiConsumer<Ports, LivingEntity> bcSetDecoy) {
 	this.fnGetInvoker = fnGetInvoker;
 	this.fnGetRayTraceResult = fnGetRayTraceResult;
