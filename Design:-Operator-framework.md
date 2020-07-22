@@ -2,13 +2,32 @@
 # Introduction
 
 ## Operators and ports
-An operator implements a function.
-An operator is stateless.
-An operator gets input from ports.
-An operator stores any state into one or more ports.
 
+### An operator is a function
+An operator implements a function and it is stateless.
+
+### An operator uses input ports to obtain data
+An operator uses a port to get a piece of data for its computation.
+
+A port used to obtain data is called an input port.
+
+A port is implemented as function which is invoked when the operator performs its computation.
+
+An operator can use several (input) ports to obtain the required data for its computation.
+
+An operator can only use (input) ports to obtain data.
+
+### An operator uses output ports to store data
+An operator is stateless but it can store a result. 
+
+An operator uses a port to store data.
+
+A port used to obtain data is called an output port.
+
+#### Implementation of operators 
 An operator must implement the `Operator2` interface.
 
+#### Ports contains state
 A port contains state about execution.
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
