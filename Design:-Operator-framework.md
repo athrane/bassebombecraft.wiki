@@ -46,7 +46,7 @@ Example of a constructor with arguments. The constructor defines three arguments
 `}`
 
 Example of no-arg corresponding constructor:
-
+`
 /**
  * Constructor.
  * 
@@ -59,6 +59,7 @@ Example of no-arg corresponding constructor:
 public SpawnDecoy2() {
 	this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());
 }
+`
 
 
 ## Execute operators in a sequence
