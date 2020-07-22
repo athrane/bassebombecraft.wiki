@@ -31,21 +31,15 @@ A no-arg constructor must be implemented which implements a default set of funct
 
 Example of a constructor with arguments. The constructor defines three arguments. Two arguments for function to get data. And one function to set data:
 
-`/**`
- `* Constructor.`
- `* `
- `* @param fnGetInvoker        function to get invoker entity.`
- `* @param fnGetRayTraceResult function to get ray trace result.`
- `* @param bcSetDecoy          function to set decoy entity.`
- `*/`
-`public SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,`
-		`Function<Ports, RayTraceResult> fnGetRayTraceResult, BiConsumer<Ports, LivingEntity> bcSetDecoy) {`
-	`this.fnGetInvoker = fnGetInvoker;`
-	`this.fnGetRayTraceResult = fnGetRayTraceResult;`
-	`this.bcSetDecoy = bcSetDecoy;`
-`}`
+ublic SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,
+		Function<Ports, RayTraceResult> fnGetRayTraceResult, BiConsumer<Ports, LivingEntity> bcSetDecoy) {
+	this.fnGetInvoker = fnGetInvoker;
+	this.fnGetRayTraceResult = fnGetRayTraceResult;
+	this.bcSetDecoy = bcSetDecoy;
+}
 
 Example of no-arg corresponding constructor:
+
 public SpawnDecoy2() {
 	this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());
 }
