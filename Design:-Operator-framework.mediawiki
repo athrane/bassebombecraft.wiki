@@ -46,20 +46,10 @@ Example of a constructor with arguments. The constructor defines three arguments
 `}`
 
 Example of no-arg corresponding constructor:
-`
-/**
- * Constructor.
- * 
- * Instance is configured with living entity #1 as invoker from ports.
- * 
- * Instance is configured with ray tracing result #1 from ports.
- * 
- * Instance is configured to set created decoy as living entity #2 in the ports.
- */
 public SpawnDecoy2() {
 	this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());
 }
-`
+
 
 
 ## Execute operators in a sequence
