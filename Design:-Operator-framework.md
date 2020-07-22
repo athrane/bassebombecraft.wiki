@@ -16,12 +16,21 @@ All ports are implemented by the `DefaultPorts` class which implements the `Port
 An operator and a ports object is executed using the `Operators2` class.
 
 ## Usage of functions to access to ports
-`Function` and `BiConsumer` based functions is used within an operator to access data.
-Data are mainly accessed from the ports but also from any object.
+`Function` and `BiConsumer` function interfaces are used within an operator to access data.
+Data are mainly accessed from the `Ports` object via the function but the function can access data from any object.
+The function interfaces is exposed as static methods in the `DefaultPorts` class with the names `getFnGetXXX` for getter methods.
 
 ## Usage of functions to set data
-`Function` and `BiConsumer` based functions is used within an operator to set data.
-Data are mainly set in the ports can also update any object.
+`Function` and `BiConsumer` function interfaces are used within an operator to set data.
+Data are mainly set in the `Ports` object but can also update any object.
+The function interfaces is exposed as static methods in the `DefaultPorts` class with the names `getBcSetXXX` for setter methods.
+
+## Don't access the ports object directly 
+An operator is invoked with a `Ports` object.
+The `Ports` object implement getters and setter methods.
+These getter/setter methods should not be be used by operators.
+These getter/setter methods should only be used by the function interfaces exposed by the `Ports` object.
+An operator should only access data from a `Ports` object using function interfaces.
 
 ## Default configuration of access to ports in operators
 An operator must implement two constructors.
