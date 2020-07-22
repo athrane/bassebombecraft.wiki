@@ -24,10 +24,10 @@ An operator uses a port to store data.
 
 A port used to obtain data is called an output port.
 
-#### Implementation of operators 
+### Implementation of operators 
 An operator must implement the `Operator2` interface.
 
-#### Ports contains state
+### Ports contains state
 A port contains state about execution.
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
