@@ -82,7 +82,7 @@ public SpawnDecoy2() {
 }
 ```
 
-### Variation: Adding static data to no-arg constructor 
+## Variation: Adding static data to operators
 
 If an operator is using static data, then it doesn't make sense to access (i.e. read) it from the ports since it 
 isn't state, but configuration.
