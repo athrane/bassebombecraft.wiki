@@ -65,12 +65,14 @@ An operator must implement two constructors.
 
 Example of a constructor with arguments. The constructor defines three arguments. Two arguments for function to get data. And one function to set data:
 
+```
 public SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,
 		Function<Ports, RayTraceResult> fnGetRayTraceResult, BiConsumer<Ports, LivingEntity> bcSetDecoy) {
 	this.fnGetInvoker = fnGetInvoker;
 	this.fnGetRayTraceResult = fnGetRayTraceResult;
 	this.bcSetDecoy = bcSetDecoy;
 }
+```
 
 Example of no-arg corresponding constructor:
 
