@@ -82,6 +82,25 @@ public SpawnDecoy2() {
 }
 ```
 
+### Variation: Adding static data to no-arg constructor 
+
+If an operator is using static data, then it doesn't make sense to access (i.e. read) it from the ports since it 
+isn't state, but configuration.
+
+To support this type of operator then the constructors should have parameter(s) for the static data.
+Example where the particle rendering info is considered static data, thus the parameter is implemented in both constructots:
+ 
+```
+public AddParticlesFromPosAtClient2(ParticleRenderingInfo[] infos, Function<Ports, BlockPos> fnBlockPos) {
+	this.infos = infos;
+	this.fnBlockPos = fnBlockPos;
+}
+
+public AddParticlesFromPosAtClient2(ParticleRenderingInfo[] infos) {
+	this(infos, getFnGetBlockPosition1());
+}
+```
+
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
 
