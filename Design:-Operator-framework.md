@@ -76,11 +76,11 @@ public SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,
 
 Example of no-arg corresponding constructor:
 
+```
 public SpawnDecoy2() {
 	this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());
 }
-
-
+```
 
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
