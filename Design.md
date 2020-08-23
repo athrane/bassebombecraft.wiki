@@ -93,14 +93,15 @@ public class BassebombeCraft {
 ```
 
 ### Definition of particle type using registry object
-A `RegistryObject` is defined for each particle in the class `RegisteredParticles:
+A `RegistryObject` is defined for each particle in the class `RegisteredParticles`:
 
 ```
 @OnlyIn(Dist.CLIENT)
 public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
-  public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
+  public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = 
+    PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
 	
 }
 ```
