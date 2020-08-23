@@ -285,6 +285,12 @@ The `PlayerLoggedOutEvent` is used to update the handler for disbanding of team.
 
 The handler only executes update logic if the event is received at the logical server.
 
+### ParticleFactoryRegistryEventHandler
+Class `bassebombecraft.client.particles.ParticleFactoryRegistryEventHandler` 
+implement registration of partile factories.
+
+The `ParticleFactoryRegisterEvent` is used to register the particle factories.
+
 # Repositories
 Information about which repositories are supported at the different configuration of physical/logical client and physical/logical server (originally defined in issue #714). 
 
