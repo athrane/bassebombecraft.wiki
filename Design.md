@@ -36,13 +36,14 @@ The `ClientProxy.setupClientSideRendering(..)` implements registration of client
 
 Example:
 
-`@Override`
-`public void setupClientSideRendering() throws UnsupportedOperationException {`
+```
+@Override
+public void setupClientSideRendering() throws UnsupportedOperationException {
 
-  `...`
-  `EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);`
-
-`}`
+  ...
+  EVENT_BUS.addListener(DecoyRenderer::handleRenderLivingEventPre);
+}
+```
 
 # Registration
 
