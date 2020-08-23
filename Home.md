@@ -3,7 +3,6 @@
 ## Documentation
 Visit the project at [Curse](http://minecraft.curseforge.com/projects/bassebombecraft)
 for documentation and reviews.
-[Youtube review](https://www.youtube.com/watch?v=9F4whU9KMBs)
 
 ## Technical stuff
 
