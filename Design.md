@@ -55,10 +55,8 @@ Particles are registered using a `DeferredRegister`.
 
 ### Registration of particles using deferred register
 The deferred register is defined in the class `RegisteredParticles`.
-
 The class is used for definition of particles.
-
-Since particles are a client side thing only then the class is annotated with `@OnlyIn(Dist.CLIENT)`.
+Since particles are a client side thing only, the class is annotated with `@OnlyIn(Dist.CLIENT)`.
 
 ```
 @OnlyIn(Dist.CLIENT)
@@ -102,7 +100,7 @@ A `RegistryObject` is defined for each particle in the class `RegisteredParticle
 public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
-public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
+  public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
 	
 }
 ```
