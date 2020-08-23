@@ -63,8 +63,8 @@ Since particles are a client side thing only, the class is annotated with `@Only
 public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
-  public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
-	
+  public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = 
+    PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));	
 }
 ```
 
@@ -101,8 +101,7 @@ public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
   public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = 
-    PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
-	
+    PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));	
 }
 ```
 
