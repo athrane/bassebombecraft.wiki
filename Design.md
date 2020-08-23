@@ -44,6 +44,25 @@ Example:
 
 `}`
 
+# Registration
+
+## Registration of entities
+
+## Registration of particles
+
+Particles are registered using a `DeferredRegister`. The deferred register is defined in `RegisteredParticles`:
+
+```
+public class RegisteredParticles {
+  public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
+
+public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
+	
+}
+```
+
+
+
 # Event handlers
 
 ## CharmedMobEventHandler (logical server)
