@@ -53,6 +53,7 @@ public void setupClientSideRendering() throws UnsupportedOperationException {
 
 Particles are registered using a `DeferredRegister`. 
 
+### Registration of particles using deferred register
 The deferred register is defined in the class `RegisteredParticles`.
 The class is used for definition of particles.
 Since particles are a client side thing only then the class is annotated with `@OnlyIn(Dist.CLIENT)`.
@@ -67,6 +68,31 @@ public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTI
 }
 ```
 
+The actual registration is initiated from the main mod class:
+```
+public class BassebombeCraft {
+
+  public BassebombeCraft() {
+    try {
+      EVENT_BUS.register(this);
+      loadConfig();
+    } catch (ExceptionInInitializerError e) {
+      reportAndLogException(e);
+      throw e;
+    } catch (Exception e) {
+      reportAndLogException(e);
+      throw e;
+    }
+
+    IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    modEventBus.addListener(clientSetupEventHandler);
+    
+    RegisteredParticles.PARTICLES.register(modEventBus);
+  }
+}
+```
+
+### Definition of particle type using registry object
 A `RegistryObject` is defined for each particle in the class `RegisteredParticles:
 
 ```
@@ -79,7 +105,8 @@ public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTI
 }
 ```
 
-A particle is implemented by sub classing `SpriteTexturedParticle`.
+### Implementation of particle factory
+A particle is implemented by sub classing `SpriteTexturedParticle` (along with a texture file and its textures).
 As part of the particle implementation it implements a factory class for creation of particle instances:
 
 ```
@@ -107,6 +134,22 @@ public class LightningParticle extends SpriteTexturedParticle {
 } 
 ```
 
+### Registration of the particle factory
+The event handler `ParticleFactoryRegistryEventHandler` listens for the `ParticleFactoryRegisterEvent`. 
+The event handler registers the particle factories:
+
+```
+@OnlyIn(Dist.CLIENT)
+@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+public class ParticleFactoryRegistryEventHandler {
+
+@SubscribeEvent
+  public static void handleParticleFactoryRegisterEvent(ParticleFactoryRegisterEvent event) {
+    ParticleManager particles = Minecraft.getInstance().particles;
+    particles.registerFactory(LIGHTNING_PARTICLE.get(), sprite -> new LightningParticle.Factory(sprite));
+  }
+}
+```
 
 # Event handlers
 
