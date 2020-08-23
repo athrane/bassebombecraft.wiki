@@ -51,9 +51,14 @@ public void setupClientSideRendering() throws UnsupportedOperationException {
 
 ## Registration of particles
 
-Particles are registered using a `DeferredRegister`. The deferred register is defined in `RegisteredParticles`:
+Particles are registered using a `DeferredRegister`. 
+
+The deferred register is defined in the class `RegisteredParticles`.
+The class is used for definition of particles.
+Since particles are a client side thing only then the class is annotated with `@OnlyIn(Dist.CLIENT)`.
 
 ```
+@OnlyIn(Dist.CLIENT)
 public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
@@ -62,6 +67,45 @@ public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTI
 }
 ```
 
+A `RegistryObject` is defined for each particle in the class `RegisteredParticles:
+
+```
+@OnlyIn(Dist.CLIENT)
+public class RegisteredParticles {
+  public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
+
+public static final RegistryObject<BasicParticleType> LIGHTNING_PARTICLE = PARTICLES.register(LightningParticle.NAME.toLowerCase(), ()-> new BasicParticleType(true));
+	
+}
+```
+
+A particle is implemented by sub classing `SpriteTexturedParticle`.
+As part of the particle implementation it implements a factory class for creation of particle instances:
+
+```
+@OnlyIn(Dist.CLIENT)
+public class LightningParticle extends SpriteTexturedParticle {
+
+  ...
+
+  public static class Factory implements IParticleFactory<BasicParticleType> {
+    IAnimatedSprite spriteSet;
+
+    public Factory(IAnimatedSprite spriteSet) {
+      this.spriteSet = spriteSet;
+    }
+
+    @Override
+    public Particle makeParticle(BasicParticleType typeIn, World world, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
+      LightningParticle particle = new LightningParticle(world, x, y, z, xSpeed, ySpeed, zSpeed);
+      particle.setColor(1.0f, 1.0f, 1.0f);
+      particle.selectSpriteRandomly(spriteSet);
+      return particle;
+    }
+
+  }
+} 
+```
 
 
 # Event handlers
