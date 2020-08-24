@@ -56,10 +56,9 @@ Particles are registered using a `DeferredRegister`.
 ### Registration of particles using deferred register
 The deferred register is defined in the class `RegisteredParticles`.
 The class is used for definition of particles.
-Since particles are a client side thing only, the class is annotated with `@OnlyIn(Dist.CLIENT)`.
+Particles are a client side thing only and control of the class loading should only be triggered when the deferred registry is initiated from the main mod class.
 
 ```
-@OnlyIn(Dist.CLIENT)
 public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
@@ -96,7 +95,6 @@ public class BassebombeCraft {
 A `RegistryObject` is defined for each particle in the class `RegisteredParticles`:
 
 ```
-@OnlyIn(Dist.CLIENT)
 public class RegisteredParticles {
   public static final DeferredRegister<ParticleType<?>> PARTICLES = new DeferredRegister<>(PARTICLE_TYPES, MODID);
 
@@ -110,7 +108,6 @@ A particle is implemented by sub classing `SpriteTexturedParticle` (along with a
 As part of the particle implementation it implements a factory class for creation of particle instances:
 
 ```
-@OnlyIn(Dist.CLIENT)
 public class LightningParticle extends SpriteTexturedParticle {
 
   ...
@@ -135,12 +132,11 @@ public class LightningParticle extends SpriteTexturedParticle {
 ```
 
 ### Registration of the particle factory
-The event handler `ParticleFactoryRegistryEventHandler` listens for the `ParticleFactoryRegisterEvent`. 
+The event handler `ParticleFactoryRegistryEventHandler` listens for the `ParticleFactoryRegisterEvent` on the mod event bus.
 The event handler registers the particle factories:
 
 ```
-@OnlyIn(Dist.CLIENT)
-@Mod.EventBusSubscriber(bus = Mod.EventBusSubscriber.Bus.MOD)
+@Mod.EventBusSubscriber(value = Dist.CLIENT, bus = Mod.EventBusSubscriber.Bus.MOD)
 public class ParticleFactoryRegistryEventHandler {
 
 @SubscribeEvent
@@ -287,7 +283,7 @@ The handler only executes update logic if the event is received at the logical s
 
 ## ParticleFactoryRegistryEventHandler
 Class `bassebombecraft.client.event.particle.ParticleFactoryRegistryEventHandler` 
-implement registration of partile factories.
+implement registration of particle factories.
 
 The `ParticleFactoryRegisterEvent` is used to register the particle factories.
 
