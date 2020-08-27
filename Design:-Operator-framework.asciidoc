@@ -101,6 +101,9 @@ public AddParticlesFromPosAtClient2(ParticleRenderingInfo[] infos) {
 }
 ```
 
+## Resolve configuration value when operator is executed
+In order to avoid class loading issues, resolve operator configuration values (from the `ModConfiguration` class) when the operator is executed and not in the its constructor.
+
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
 
