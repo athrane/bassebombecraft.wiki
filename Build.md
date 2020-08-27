@@ -9,6 +9,14 @@ to include these 3. party libraries within the generated jar file:
 
 See Issue #693 for additional information.
 
+## Use versions
+The used versions of the 3. party components can be found in the build.gradle file. The version are defined by these dependencies:
+```
+include(dependency(group: 'org.apache.httpcomponents', name: 'httpcore', version: '4.4.13'))
+include(dependency(group: 'org.apache.httpcomponents', name: 'httpclient', version: '4.5.12'))
+include(dependency(group: 'commons-logging', name: 'commons-logging', version: '1.2'))  
+```
+
 # Build pipeline
 
 A build pipeline is implemented using GitHub Actions.
