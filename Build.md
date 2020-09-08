@@ -1,4 +1,8 @@
 
+# Access transformer
+
+The access transformer configuration file is defined in ```src/main/resources/META-INF/accesstransformer.cfg```
+
 # Shadowing of 3. party libraries
 
 In order to support usage of the mod on a server, then mod uses the [Gradle Shadow plugin](https://imperceptiblethoughts.com/shadow/) 
