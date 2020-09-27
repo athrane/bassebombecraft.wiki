@@ -99,8 +99,8 @@ public class ClientProxy implements Proxy {
   @Override
   public void doDeferredRegistration(IEventBus modEventBus) {
 
-  // register particles
-  PARTICLES.register(modEventBus);
+    // register particles
+    PARTICLES.register(modEventBus);
   }
 ```
 
