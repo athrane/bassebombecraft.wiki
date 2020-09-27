@@ -86,7 +86,8 @@ public class BassebombeCraft {
     IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
     modEventBus.addListener(clientSetupEventHandler);
     
-    RegisteredParticles.PARTICLES.register(modEventBus);
+    // do deferred registration of particles
+    proxy.doDeferredRegistration(modEventBus);
   }
 }
 ```
