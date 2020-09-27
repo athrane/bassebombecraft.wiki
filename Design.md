@@ -56,7 +56,7 @@ Particles are registered using a `DeferredRegister`.
 ### Registration of particles using deferred register
 The deferred register is defined in the class `RegisteredParticles`.
 The class is used for definition of particles.
-Particles are a client side thing only and control of the class loading should only be triggered when the deferred registry is initiated from the main mod class.
+Particles are a client side thing only and control of the class loading should only be triggered when the deferred registry is initiated from the main mod class. The deferred initialisation is delegated to the (client) proxy:
 
 ```
 public class RegisteredParticles {
@@ -90,6 +90,18 @@ public class BassebombeCraft {
     proxy.doDeferredRegistration(modEventBus);
   }
 }
+```
+
+Implementation of the actual registration in the client proxy:
+```
+public class ClientProxy implements Proxy {
+
+  @Override
+  public void doDeferredRegistration(IEventBus modEventBus) {
+
+  // register particles
+  PARTICLES.register(modEventBus);
+  }
 ```
 
 ### Definition of particle type using registry object
