@@ -268,7 +268,8 @@ public class CompositeMagicItemContainerProvider implements INamedContainerProvi
 
   @Override
   public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
-    return new CompositeMagicItemContainer(id, inventory, new ItemStackHandler(COMPOSITE_MAX_SIZE), compositeItemStack);
+    return new CompositeMagicItemContainer(id, inventory, 
+      new CompositeMagicItemItemStackHandler(COMPOSITE_MAX_SIZE), compositeItemStack);
   }
 }
 ```
@@ -281,12 +282,11 @@ The class defines two constructors, one for client side usage and one for server
 The client side constructor implementation looks like:
 ```
   public CompositeMagicItemContainer(int id, PlayerInventory inventory, PacketBuffer extraData) {
-    this(id, inventory, new ItemStackHandler(COMPOSITE_MAX_SIZE) ,ItemStack.EMPTY);
+    this(id, inventory, new CompositeMagicItemItemStackHandler(COMPOSITE_MAX_SIZE) ,ItemStack.EMPTY);
 }
 ```
 On the client side there is no parent ItemStack to communicate with, so a dummy inventory is used.
 The extra data from the server isn't used.
-TODO: the usage of the `ItemStackHandler` is unverified.....
 
 The client side constructor is invoked from the registry object (used for deferred registration):
 ```
