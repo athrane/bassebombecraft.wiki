@@ -266,9 +266,6 @@ boolean openGUI(PlayerEntity player, Hand hand) {
 }
 ```
 
-
-## CompositeMagicItemContainerProvider
-
 ## CompositeMagicItemContainer 
 Container implementation for `CompositeMagicItem`.
 Class extends Container. 
