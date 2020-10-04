@@ -98,8 +98,7 @@ public class ClientProxy implements Proxy {
 
   @Override
   public void doDeferredRegistration(IEventBus modEventBus) {
-
-    // register particles
+    ...
     PARTICLES.register(modEventBus);
   }
 ```
@@ -159,6 +158,75 @@ public class ParticleFactoryRegistryEventHandler {
   }
 }
 ```
+
+## Registration of containers
+
+Containers are registered using a `DeferredRegister`. 
+
+### Registration of containers using deferred register
+The deferred register is defined in the class `RegisteredContainers`.
+The class is used for definition of containers.
+Particles are used at client and server.
+The deferred registry is initiated from the main mod class. 
+The deferred initialisation is delegated to both (client and server) proxies:
+
+```
+public class RegisteredContainers {
+
+  public static final DeferredRegister<ContainerType<?>> CONTAINER_REGISTRY = new DeferredRegister<>(CONTAINERS, MODID);
+
+  public static final RegistryObject<ContainerType<CompositeMagicItemContainer>> COMPOSITE_ITEM_COMTAINER = CONTAINER_REGISTRY
+    .register(CompositeMagicItemContainer.NAME.toLowerCase(),
+      () -> IForgeContainerType.create(CompositeMagicItemContainer::new));
+}
+```
+
+The actual registration is initiated from the main mod class:
+```
+public class BassebombeCraft {
+
+  public BassebombeCraft() {
+    try {
+      EVENT_BUS.register(this);
+      loadConfig();
+    } catch (ExceptionInInitializerError e) {
+      reportAndLogException(e);
+      throw e;
+    } catch (Exception e) {
+      reportAndLogException(e);
+      throw e;
+    }
+
+    IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
+    modEventBus.addListener(clientSetupEventHandler);
+    
+    // do deferred registration of objects
+    proxy.doDeferredRegistration(modEventBus);
+  }
+}
+```
+
+Implementation of the actual registration in the client proxy:
+```
+public class ClientProxy implements Proxy {
+
+  @Override
+  public void doDeferredRegistration(IEventBus modEventBus) {
+    ...
+    CONTAINER_REGISTRY.register(modEventBus);
+  }
+```
+
+Implementation of the actual registration in the server proxy:
+```
+public class ServerProxy implements Proxy {
+
+  @Override
+  public void doDeferredRegistration(IEventBus modEventBus) {
+    CONTAINER_REGISTRY.register(modEventBus);
+  }
+```
+
 
 # Event handlers
 
