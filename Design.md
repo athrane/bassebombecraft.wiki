@@ -266,8 +266,20 @@ boolean openGUI(PlayerEntity player, Hand hand) {
 }
 ```
 
+
 ## CompositeMagicItemContainerProvider
 
+## CompositeMagicItemContainer 
+Container implementation for `CompositeMagicItem`.
+Class extends Container. 
+
+## CompositeMagicItemContainerProvider
+Factory for creation server container instance. 
+Implementation of the `INamedContainerProvider` interface to provide a server container instance with the `createMenu(..)` method.
+
+## CompositeMagicItemScreen
+GUI for the composite magic item {@linkplain CompositeMagicItem}.
+Subclass of the `ContainerScreen` class.
 
 # Event handlers
 
