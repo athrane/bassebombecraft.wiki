@@ -268,7 +268,7 @@ boolean openGUI(PlayerEntity player, Hand hand) {
 
 ## CompositeMagicItemContainer 
 Container implementation for `CompositeMagicItem`.
-Class extends Container. 
+Subclass of the `Container ` class.
 
 ## CompositeMagicItemContainerProvider
 Factory for creation server container instance. 
