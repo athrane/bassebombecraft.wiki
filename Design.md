@@ -250,16 +250,8 @@ public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player
 When the GUI is opened it is invoked with a `CompositeMagicItemContainerProvider`:
 ```
 boolean openGUI(PlayerEntity player, Hand hand) {
-  // exit if item isn't held in main hand
-  if (hand != Hand.MAIN_HAND) return false;
+  ...
 
-  // exit if SHIFT isn't presssed
-  if (!player.isShiftKeyDown()) return false;
-
-  // get held item
-  ItemStack itemStack = player.getHeldItem(hand);
-
-  // open GUI
   CompositeMagicItemContainerProvider provider = new CompositeMagicItemContainerProvider(itemStack);		
   NetworkHooks.openGui((ServerPlayerEntity) player, provider);
   return true;
