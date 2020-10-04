@@ -275,8 +275,11 @@ Factory for creation server container instance.
 Implementation of the `INamedContainerProvider` interface to provide a server container instance with the `createMenu(..)` method.
 
 ## CompositeMagicItemScreen
-GUI for the composite magic item {@linkplain CompositeMagicItem}.
+Client side GUI for the composite magic item `CompositeMagicItem`.
 Subclass of the `ContainerScreen` class.
+
+Renders GUI for the item.
+
 
 # Event handlers
 
