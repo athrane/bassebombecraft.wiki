@@ -266,13 +266,29 @@ boolean openGUI(PlayerEntity player, Hand hand) {
 }
 ```
 
+## CompositeMagicItemContainerProvider
+Factory for creation server container instance. 
+
+The factory implements the `INamedContainerProvider` interface and exposes the factory method `createMenu(..)` for creation of a server container instance:
+```
+public class CompositeMagicItemContainerProvider implements INamedContainerProvider {
+	
+  ItemStack compositeItemStack;
+
+  public CompositeMagicItemContainerProvider(ItemStack compositeItemStack) {
+    this.compositeItemStack = compositeItemStack;
+  }
+
+  @Override
+  public Container createMenu(int id, PlayerInventory inventory, PlayerEntity player) {
+    return new CompositeMagicItemContainer(id, inventory, new ItemStackHandler(COMPOSITE_MAX_SIZE), compositeItemStack);
+  }
+}
+```
+
 ## CompositeMagicItemContainer 
 Container implementation for `CompositeMagicItem`.
 Subclass of the `Container ` class.
-
-## CompositeMagicItemContainerProvider
-Factory for creation server container instance. 
-Implementation of the `INamedContainerProvider` interface to provide a server container instance with the `createMenu(..)` method.
 
 ## CompositeMagicItemScreen
 Client side GUI for the composite magic item `CompositeMagicItem`.
