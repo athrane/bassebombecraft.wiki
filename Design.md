@@ -160,7 +160,6 @@ public class ParticleFactoryRegistryEventHandler {
 ```
 
 ## Registration of containers
-
 Containers are registered using a `DeferredRegister`. 
 
 ### Registration of containers using deferred register
@@ -229,11 +228,9 @@ public class ServerProxy implements Proxy {
 
 # Item with GUI containers
 
-# The CompositeMagicItem item
+## The CompositeMagicItem item
 The item `CompositeMagicItem` implements a GUI container for storage of composite magic items.
-
 When the user right-click + SHIFT then the item opens the GUI:
-
 ```
 @Override
 public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player, Hand hand) {
@@ -246,14 +243,11 @@ public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player
   if (openGUI(player, hand)) {
     return new ActionResult<ItemStack>(ActionResultType.SUCCESS, player.getHeldItem(hand));
   }
-
   ...
-
 }
 ```
 
 When the GUI is opened it is invoke with a `CompositeMagicItemContainerProvider`:
-
 ```
 boolean openGUI(PlayerEntity player, Hand hand) {
 
