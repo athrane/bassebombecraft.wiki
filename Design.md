@@ -310,6 +310,9 @@ The server side constructor implementation looks like:
   }
 ```
 
+## CompositeMagicItemItemStackHandler
+Subclass of `ItemStackHandler` which enforces addition of composite items only to the composite item configuration/sequence in the `CompositeMagicItemContainer`.
+
 ## CompositeMagicItemScreen
 Client side GUI for the composite magic item `CompositeMagicItem`.
 Subclass of the `ContainerScreen` class.
