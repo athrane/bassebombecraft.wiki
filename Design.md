@@ -280,12 +280,13 @@ The class defines two constructors, one for client side usage and one for server
 
 The client side constructor implementation looks like:
 ```
-public CompositeMagicItemContainer(int id, PlayerInventory inventory, PacketBuffer extraData) {
-  this(id, inventory, new ItemStackHandler(COMPOSITE_MAX_SIZE) ,ItemStack.EMPTY);
+  public CompositeMagicItemContainer(int id, PlayerInventory inventory, PacketBuffer extraData) {
+    this(id, inventory, new ItemStackHandler(COMPOSITE_MAX_SIZE) ,ItemStack.EMPTY);
 }
 ```
 On the client side there is no parent ItemStack to communicate with, so a dummy inventory is used.
 The extra data from the server isn't used.
+TODO: the usage of the `ItemStackHandler` is unverified.....
 
 The client side constructor is invoked from the registry object (used for deferred registration):
 ```
@@ -293,6 +294,20 @@ public class RegisteredContainers {
   public static final RegistryObject<ContainerType<CompositeMagicItemContainer>> COMPOSITE_ITEM_COMTAINER = CONTAINER_REGISTRY
     .register(CompositeMagicItemContainer.NAME.toLowerCase(),
       () -> IForgeContainerType.create(CompositeMagicItemContainer::new));
+```
+
+The server side constructor implementation looks like:
+```
+  public CompositeMagicItemContainer(int id, PlayerInventory inventory, ItemStackHandler compositeItemInventory, ItemStack compositeItem) {
+    super(COMPOSITE_ITEM_COMTAINER.get(), id);
+    this.itemStackBeingHeld = compositeItem;
+    this.inventory = inventory;
+    this.compositeItemInventory = compositeItemInventory;
+
+    addCompositeSlots();
+    addHotBarSlots();
+    addPlayerInventorySlots();
+  }
 ```
 
 ## CompositeMagicItemScreen
