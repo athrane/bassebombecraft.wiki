@@ -227,6 +227,54 @@ public class ServerProxy implements Proxy {
   }
 ```
 
+# Item with GUI containers
+
+# The CompositeMagicItem item
+The item `CompositeMagicItem` implements a GUI container for storage of composite magic items.
+
+When the user right-click + SHIFT then the item opens the GUI:
+
+```
+@Override
+public ActionResult<ItemStack> onItemRightClick(World world, PlayerEntity player, Hand hand) {
+  // exit if invoked at client side
+  if (isLogicalClient(world)) {
+    return super.onItemRightClick(world, player, hand);
+  }
+
+  // handle GUI, exit if GUI was opened
+  if (openGUI(player, hand)) {
+    return new ActionResult<ItemStack>(ActionResultType.SUCCESS, player.getHeldItem(hand));
+  }
+
+  ...
+
+}
+```
+
+When the GUI is opened it is invoke with a `CompositeMagicItemContainerProvider`:
+
+```
+boolean openGUI(PlayerEntity player, Hand hand) {
+
+  // get held item
+  ItemStack itemStack = player.getHeldItem(hand);
+
+  // exit if item isn't held in main hand
+  if (hand != Hand.MAIN_HAND) return false;
+
+  // exit if SHIFT isn't presssed
+  if (!player.isShiftKeyDown()) return false;
+
+  // open GUI
+  CompositeMagicItemContainerProvider provider = new CompositeMagicItemContainerProvider(itemStack);		
+  NetworkHooks.openGui((ServerPlayerEntity) player, provider);
+  return true;
+}
+```
+
+## CompositeMagicItemContainerProvider
+
 
 # Event handlers
 
