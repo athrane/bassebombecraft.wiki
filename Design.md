@@ -254,7 +254,7 @@ boolean openGUI(PlayerEntity player, Hand hand) {
 ```
 
 ## CompositeMagicItemContainerProvider
-Factory for creation server container instance. 
+Factory for creation of server container instance. 
 
 The factory implements the `INamedContainerProvider` interface and exposes the factory method `createMenu(..)` for creation of a server container instance:
 ```
@@ -276,11 +276,28 @@ public class CompositeMagicItemContainerProvider implements INamedContainerProvi
 ## CompositeMagicItemContainer 
 Container implementation for `CompositeMagicItem`.
 Subclass of the `Container ` class.
+The class defines two constructors, one for client side usage and one for server side usage.
+
+The client side constructor implementation looks like:
+```
+public CompositeMagicItemContainer(int id, PlayerInventory inventory, PacketBuffer extraData) {
+  this(id, inventory, new ItemStackHandler(COMPOSITE_MAX_SIZE) ,ItemStack.EMPTY);
+}
+```
+On the client side there is no parent ItemStack to communicate with, so a dummy inventory is used.
+The extra data from the server isn't used.
+
+The client side constructor is invoked from the registry object (used for deferred registration):
+```
+public class RegisteredContainers {
+  public static final RegistryObject<ContainerType<CompositeMagicItemContainer>> COMPOSITE_ITEM_COMTAINER = CONTAINER_REGISTRY
+    .register(CompositeMagicItemContainer.NAME.toLowerCase(),
+      () -> IForgeContainerType.create(CompositeMagicItemContainer::new));
+```
 
 ## CompositeMagicItemScreen
 Client side GUI for the composite magic item `CompositeMagicItem`.
 Subclass of the `ContainerScreen` class.
-
 Renders GUI for the item.
 
 
