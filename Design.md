@@ -318,6 +318,9 @@ Client side GUI for the composite magic item `CompositeMagicItem`.
 Subclass of the `ContainerScreen` class.
 Renders GUI for the item.
 
+## CompositeMagicItemCapabilityProvider
+Implementation of capabilities supported by `CompositeMagicItem`.
+The provider only supports one capability ITEM_HANDLER for storing the'CompositeMagicItemItemStackHandler' used to store composite items.
 
 # Event handlers
 
