@@ -144,7 +144,7 @@ public SpawnDecoy2() {
 }
 ```
 
-## Variation: Adding static data to operators
+## Adding static data to operators
 
 If an operator is using static data, then it doesn't make sense to access (i.e. read) it from the ports since it 
 isn't state, but configuration.
@@ -166,7 +166,7 @@ public AddParticlesFromPosAtClient2(ParticleRenderingInfo[] infos) {
 ## Resolve configuration value when operator is executed
 In order to avoid class loading issues, resolve operator configuration values (from the `ModConfiguration` class) when the operator is executed and not in the its constructor.
 
-Example of accessing configuration value from the `ModConfiguration` class when the `run(..)` method is executed:
+Example of accessing configuration value from the `ModConfiguration` class when the operator is executed::
 ```
 public class Electrocute2 implements Operator2 {
 
@@ -178,6 +178,38 @@ public class Electrocute2 implements Operator2 {
 
 }
 ```
+
+A variation of this a to supply the function to access the configuration as parameter in the N-arg constructor and the 
+resolve the value when the operator is executed:
+```
+public class AddDamage2 implements Operator2 {
+
+  Function<Ports, Double> fnGetDamage;
+
+  public AddDamage2(.., Function<Ports, Double> fnGetDamage) {
+    ..
+    this.fnGetDamage = fnGetDamage;
+  }
+
+  @Override
+  public Ports run(Ports ports) {
+    float damage = fnGetDamage.apply(ports).floatValue();
+    .. 
+  }
+
+}
+
+class App {
+  static Function<Ports, Double> fnGetDamage = p -> electrocuteDamage.get();
+
+  static Operator2 op = new AddDamage2(.., fnGetDamage);
+
+  public static void main(String[] args) {
+    ..
+  }
+}
+```
+
 
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
