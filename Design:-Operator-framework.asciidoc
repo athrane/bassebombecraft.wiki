@@ -29,7 +29,7 @@ A port used to obtain data is called an output port.
 ## Ports contains state
 A port contains state about execution.
 
-# Implementation of operators 
+# Implementation of the framework
 An operator must implement the `Operator2` interface.
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
