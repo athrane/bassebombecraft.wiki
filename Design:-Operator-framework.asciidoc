@@ -53,11 +53,11 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 
   @Override
   public Ports run(Ports ports) {
-  if (ports.getCounter() < max) {
-    ports.incrementCounter();
-    ports.setResultAsSucces();
-  } else
-    ports.setResultAsFailed();
+    if (ports.getCounter() < max) {
+      ports.incrementCounter();
+      ports.setResultAsSucces();
+    } else
+      ports.setResultAsFailed();
 
     return ports;
   }
@@ -92,10 +92,11 @@ public class AddDamage2 implements Operator2 {
   @Override
   public Ports run(Ports ports) {
 
-  // get source
-  Entity source = fnGetSource.apply(ports);
-  if (source == null) return ports;
-  ..
+    // get source
+    Entity source = fnGetSource.apply(ports);
+    if (source == null) return ports;
+    ..
+
   }
 }
 ```
