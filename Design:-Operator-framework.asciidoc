@@ -76,6 +76,7 @@ An operator and a ports object is executed using the `Operators2` class.
 Data are mainly accessed from the `Ports` object via the function but the function can access data from any object.
 
 The function interfaces is exposed as static methods in the `DefaultPorts` class with the names `getFnGetXXX` for getter methods.
+The `DefaultPorts` class implements static convenience methods with the names `getFnGetXXX` for getter methods to all properties defines in the ports object.
 
 When a function is used to resolve data in the `run(..)` method then the value should be checked for a `null` value. 
 If the value is null then the `run(..)` method should exited:
@@ -128,10 +129,11 @@ Example of a constructor with arguments. The constructor defines three arguments
 
 ```
 public SpawnDecoy2(Function<Ports, LivingEntity> fnGetInvoker,
-		Function<Ports, RayTraceResult> fnGetRayTraceResult, BiConsumer<Ports, LivingEntity> bcSetDecoy) {
-	this.fnGetInvoker = fnGetInvoker;
-	this.fnGetRayTraceResult = fnGetRayTraceResult;
-	this.bcSetDecoy = bcSetDecoy;
+    Function<Ports, RayTraceResult> fnGetRayTraceResult, 
+    BiConsumer<Ports, LivingEntity> bcSetDecoy) {
+  this.fnGetInvoker = fnGetInvoker;
+  this.fnGetRayTraceResult = fnGetRayTraceResult;
+  this.bcSetDecoy = bcSetDecoy;
 }
 ```
 
@@ -139,7 +141,7 @@ Example of no-arg corresponding constructor:
 
 ```
 public SpawnDecoy2() {
-	this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());
+  this(getFnGetLivingEntity1(), getFnGetRayTraceResult1(), getBcSetLivingEntity2());
 }
 ```
 
@@ -153,17 +155,30 @@ Example where the particle rendering info is considered static data, thus the pa
  
 ```
 public AddParticlesFromPosAtClient2(ParticleRenderingInfo[] infos, Function<Ports, BlockPos> fnBlockPos) {
-	this.infos = infos;
-	this.fnBlockPos = fnBlockPos;
+  this.infos = infos;
+  this.fnBlockPos = fnBlockPos;
 }
 
 public AddParticlesFromPosAtClient2(ParticleRenderingInfo[] infos) {
-	this(infos, getFnGetBlockPosition1());
+  this(infos, getFnGetBlockPosition1());
 }
 ```
 
 ## Resolve configuration value when operator is executed
 In order to avoid class loading issues, resolve operator configuration values (from the `ModConfiguration` class) when the operator is executed and not in the its constructor.
+
+Example of accessing configuration value from the `ModConfiguration` class when the `run(..)` method is executed:
+```
+public class Electrocute2 implements Operator2 {
+
+  @Override
+  public Ports run(Ports ports) {
+  int aoeRange = electrocuteAoeRange.get();
+  ..
+  }
+
+}
+```
 
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
