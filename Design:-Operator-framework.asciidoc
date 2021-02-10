@@ -1,9 +1,10 @@
 
-# Introduction
 This page describes the operator framework used to implement game logic in the BasseBombeCraft mod.
 
+# Introduction
+
 ## Operators and ports
-The frame consist of two main abstractions, operators and ports.
+The framework consist of two main abstractions, operators and ports.
 
 ## An operator is a function
 An operator implements a function and it is stateless.
@@ -29,8 +30,36 @@ A port used to obtain data is called an output port.
 ## Ports contains state
 A port contains state about execution.
 
-# Implementation of the framework
+# Using the framework
+
+## Operators
 An operator must implement the `Operator2` interface.
+
+Example of an operator:
+```
+public class SingleLoopIncreasingCounter2 implements Operator2 {
+
+	int max;
+
+	public SingleLoopIncreasingCounter2(int max) {
+		this.max = max;
+	}
+
+	@Override
+	public Ports run(Ports ports) {
+		if (ports.getCounter() < max) {
+			ports.incrementCounter();
+			ports.setResultAsSucces();
+		} else
+			ports.setResultAsFailed();
+
+		return ports;
+	}
+}
+```
+ 
+
+## Ports
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
 ## Execution
