@@ -77,8 +77,8 @@ Data are mainly accessed from the `Ports` object via the function but the functi
 
 The function interfaces is exposed as static methods in the `DefaultPorts` class with the names `getFnGetXXX` for getter methods.
 
-When a function is used to resolve data in the `run` method then the value should be checked for a `null` value. 
-If the value is null then the `run` method should exited:
+When a function is used to resolve data in the `run(..)` method then the value should be checked for a `null` value. 
+If the value is null then the `run(..)` method should exited:
 ``` 
 public class AddDamage2 implements Operator2 {
 
