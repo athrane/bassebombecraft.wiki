@@ -34,6 +34,12 @@ A port contains state about execution.
 
 ## Operators
 An operator must implement the `Operator2` interface.
+The `Operator2` interface only defines a single method:
+```
+public interface Operator2 {
+	public Ports run(Ports ports); 
+}
+```
 
 Example of an operator:
 ```
@@ -57,7 +63,6 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 	}
 }
 ```
- 
 
 ## Ports
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
