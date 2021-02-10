@@ -37,7 +37,7 @@ An operator must implement the `Operator2` interface.
 The `Operator2` interface only defines a single method:
 ```
 public interface Operator2 {
-	public Ports run(Ports ports); 
+  public Ports run(Ports ports); 
 }
 ```
 
@@ -45,22 +45,22 @@ Example of an operator:
 ```
 public class SingleLoopIncreasingCounter2 implements Operator2 {
 
-	int max;
+  int max;
 
-	public SingleLoopIncreasingCounter2(int max) {
-		this.max = max;
-	}
+  public SingleLoopIncreasingCounter2(int max) {
+    this.max = max;
+  }
 
-	@Override
-	public Ports run(Ports ports) {
-		if (ports.getCounter() < max) {
-			ports.incrementCounter();
-			ports.setResultAsSucces();
-		} else
-			ports.setResultAsFailed();
+  @Override
+  public Ports run(Ports ports) {
+  if (ports.getCounter() < max) {
+    ports.incrementCounter();
+    ports.setResultAsSucces();
+  } else
+    ports.setResultAsFailed();
 
-		return ports;
-	}
+    return ports;
+  }
 }
 ```
 
@@ -76,6 +76,29 @@ An operator and a ports object is executed using the `Operators2` class.
 Data are mainly accessed from the `Ports` object via the function but the function can access data from any object.
 
 The function interfaces is exposed as static methods in the `DefaultPorts` class with the names `getFnGetXXX` for getter methods.
+
+When a function is used to resolve data then the value should be checked for a `null` value. If the value is null the method should exited:
+```
+public class AddDamage2 implements Operator2 {
+
+  Function<Ports, Entity> fnGetSource;
+ 
+  public AddDamage2(Function<Ports, Entity> fnGetSource, ..) {
+    this.fnGetSource = fnGetSource;
+    ..
+  }
+
+  @Override
+  public Ports run(Ports ports) {
+
+  // get source
+  Entity source = fnGetSource.apply(ports);
+  if (source == null) return ports;
+  ..
+  }
+}
+```
+
 
 ## Usage of functions to set data
 `Function` and `BiConsumer` function interfaces are used within an operator to set data.
