@@ -210,7 +210,6 @@ class App {
 }
 ```
 
-
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
 
@@ -224,6 +223,9 @@ A use case for this is an operator which implements a conditional piece of logic
 
 ## Conditional execution of operators
 If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
+
+## Embedded execution of operators within operators
+
 
 # Usage in items
 
