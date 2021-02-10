@@ -58,7 +58,7 @@ These getter/setter methods should only be used by the function interfaces expos
 An operator should only access data from a `Ports` object using function interfaces.
 
 ## Default configuration of access to ports in operators
-An operator must implement two constructors.
+An operator must implement two constructors:
 
 * A constructor with an argument for each function needed by the operator to access data its required data. This is the only way an operator must access information. 
 * A no-arg constructor must be implemented which implements a default set of functions to access data in the ports object. The no-arg constructor must invoke the constructor with the arguments.
@@ -187,6 +187,7 @@ The ports is created each time the action is executed.
 A new instance is created because it is used as an argument to execute the operator as a job using the `ExecuteOperatorAsJob2` class.
 
 The ports is configured with:
+
 * The world
 * A counter (for the spiral offset)
 * The (block) position of the invoking entity
@@ -202,6 +203,7 @@ The `ShootOperatorEggProjectile2` operator implements logic to spawn the project
 The ports is created when the projectile is created.
 
 The ports is configured with:
+
 * The ray tracing result (from the impact event).
 * The thrower entity 
 
