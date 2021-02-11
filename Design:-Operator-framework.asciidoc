@@ -68,7 +68,16 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
 ## Execution
-An operator and a ports object is executed using the `Operators2` class.
+An operator and a ports object is executed using the `Operators2` class:
+```
+  // create ports
+  Ports ports = getInstance();
+  ports.setLivingEntity1(livingEntity);
+
+  // execute
+  Operators2.run(ports2, someOperator);
+```
+The `Operators2` class provides static methods for execution which contains error handling and reporting.
 
 ## Usage of functions to access data
 `Function` and `BiConsumer` function interfaces are used within an operator to access data.
