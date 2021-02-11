@@ -70,11 +70,8 @@ All ports are implemented by the `DefaultPorts` class which implements the `Port
 ## Execution
 An operator and a ports object is executed using the `Operators2` class:
 ```
-  // create ports
   Ports ports = getInstance();
   ports.setLivingEntity1(livingEntity);
-
-  // execute
   Operators2.run(ports2, someOperator);
 ```
 The `Operators2` class provides static methods for execution which contains error handling and reporting.
@@ -101,8 +98,6 @@ public class AddDamage2 implements Operator2 {
 
   @Override
   public Ports run(Ports ports) {
-
-    // get source
     Entity source = fnGetSource.apply(ports);
     if (source == null) return ports;
     ..
@@ -221,8 +216,15 @@ class App {
 
 ## Execute operators in a sequence
 A set of operators can be chained together into a sequence which can be executed.
-
-A sequence can be created using the `Sequence2` operator.
+A sequence can be created using the `Sequence2` operator:
+```
+static Supplier<Operator2> splOp = () -> {
+  Operator2 formationOp = new RandomSingleProjectileFormation2();
+  Operator2 projectileOp = new ShootCircleProjectile2();
+  Operator2 modifierOp = new TagProjectileWithProjectileModifier(getFnGetEntities1(), p -> TeleportInvoker2.NAME);
+  return new Sequence2(formationOp, projectileOp, modifierOp);
+};
+```
 
 ## Execution results
 Operators can store the result of their execution in the ports.
@@ -234,7 +236,43 @@ A use case for this is an operator which implements a conditional piece of logic
 If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
 
 ## Embedded execution of operators within operators
+An operator can implement embedded execution of other operators.
+The main example of this is the `Sequence2` operator:
+```
+public class Sequence2 implements Operator2 {
+  Operator2[] operators;
 
+  public Sequence2(Operator2... operators) {
+    this.operators = operators;
+  }
+
+  @Override
+  public void run(Ports ports) {
+    Operators2.run(ports, operators);
+  }	
+}
+```
+
+When implementing embedded execution of operators the embedding operator can depending on the semantic of the operator either 
+use the ports used for its own invocation. Or an internal ports objects can be used.
+
+The `Sequence2` operator is an example of an operator which uses the ports used for its own invocation.
+
+The `TeleportMob2` operator is an example of an operator which uses an internal ports objects for the execution of its embedded operators:
+```
+public class TeleportMob2 implements Operator2 {
+
+  @Override
+  public void run(Ports ports) {
+    ..
+    LivingEntity livingEntity = ..
+
+    Ports ports2 = getInstance();
+    ports2.setLivingEntity1(livingEntity);
+    Operators2.run(ports2, splOp.get());
+  }
+}
+```
 
 # Usage in items
 
