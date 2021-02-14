@@ -231,6 +231,7 @@ static Supplier<Operator2> splOp = () -> {
 
 ## Using a functional interface to setup a sequence of operators
 TODO: Describe the usage of splOp.get() to get a create a sequence...
+TODO: DEscribe creation using "chacheD" instances as in the blockdirectiveEventHander and Electrocute2.
 
 ## Execution results
 Operators can store the result of their execution in the ports.
