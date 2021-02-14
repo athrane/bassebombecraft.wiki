@@ -76,6 +76,19 @@ An operator and a ports object is executed using the `Operators2` class:
 ```
 The `Operators2` class provides static methods for execution which contains error handling and reporting.
 
+## Setting up the ports object for execution
+Prior to execution the ports objects should be configured by settings properties in the ports object 
+which are used as input by the operators when executed.
+
+## Operators should not access the ports object directly 
+An operator is invoked with a ports object implmenting the `Ports` interface.
+The `Ports` interface implement getters and setter methods.
+
+These getter/setter methods should not be be used by operators.
+These getter/setter methods should only be used by the function interfaces exposed by the `Ports` object.
+
+An operator should only access data from a `Ports` object using function interfaces.
+
 ## Usage of functions to access data
 `Function` and `BiConsumer` function interfaces are used within an operator to access data.
 
@@ -113,15 +126,6 @@ public class AddDamage2 implements Operator2 {
 Data are mainly set in the `Ports` object but can also update any object.
 
 The function interfaces is exposed as static methods in the `DefaultPorts` class with the names `getBcSetXXX` for setter methods.
-
-## Don't access the ports object directly 
-An operator is invoked with a `Ports` object.
-The `Ports` object implement getters and setter methods.
-
-These getter/setter methods should not be be used by operators.
-These getter/setter methods should only be used by the function interfaces exposed by the `Ports` object.
-
-An operator should only access data from a `Ports` object using function interfaces.
 
 ## Default configuration of access to ports in operators
 An operator must implement two constructors:
