@@ -284,9 +284,20 @@ public class TeleportMob2 implements Operator2 {
 
 # Core operators
 
-# Sequence2
+## NullOp2
+The NO-OP operator. Operator which does nothing.
 
-# ....
+### Ports
+No input ports are required.
+No ports are updated by the operator.
+
+## Sequence2
+
+### Ports
+
+## ApplyTo2
+
+### Ports
 
 # Usage in items
 
