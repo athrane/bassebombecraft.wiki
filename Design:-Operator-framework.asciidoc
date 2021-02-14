@@ -119,7 +119,6 @@ public class AddDamage2 implements Operator2 {
 }
 ```
 
-
 ## Usage of functions to set data
 `Function` and `BiConsumer` function interfaces are used within an operator to set data.
 
@@ -229,6 +228,9 @@ static Supplier<Operator2> splOp = () -> {
   return new Sequence2(formationOp, projectileOp, modifierOp);
 };
 ```
+
+## Using a functional interface to setup a sequence of operators
+TODO: Describe the usage of splOp.get() to get a create a sequence...
 
 ## Execution results
 Operators can store the result of their execution in the ports.
