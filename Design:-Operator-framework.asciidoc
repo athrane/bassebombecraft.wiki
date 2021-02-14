@@ -34,7 +34,7 @@ A port contains state about execution.
 
 ## Operators
 An operator must implement the `Operator2` interface.
-The `Operator2` interface only defines a single method:
+The `Operator2` interface only defines a single method named `run` which is used to execute an operator:
 ```
 public interface Operator2 {
   public Ports run(Ports ports); 
@@ -252,13 +252,12 @@ public class Sequence2 implements Operator2 {
   }	
 }
 ```
-
 When implementing embedded execution of operators the embedding operator can depending on the semantic of the operator either 
-use the ports used for its own invocation. Or an internal ports objects can be used.
+use the ports supplied for its own invocation. Alternatively an internal ports object can be used.
 
-The `Sequence2` operator is an example of an operator which uses the ports used for its own invocation.
+The `Sequence2` operator is an example of an operator which uses the ports supplied for its own invocation when executing the embedded operators in the sequence.
 
-The `TeleportMob2` operator is an example of an operator which uses an internal ports objects for the execution of its embedded operators:
+The `TeleportMob2` operator is an example of an operator which uses an internal ports object for the execution of its embedded operators:
 ```
 public class TeleportMob2 implements Operator2 {
 
