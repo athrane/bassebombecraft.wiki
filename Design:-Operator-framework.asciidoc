@@ -255,9 +255,9 @@ public class Sequence2 implements Operator2 {
 When implementing embedded execution of operators the embedding operator can depending on the semantic of the operator either 
 use the ports supplied for its own invocation. Alternatively an internal ports object can be used.
 
-The `Sequence2` and `IsNot2` operator are examples of operators which uses the ports supplied for its own invocation when executing the embedded operators.
+The `Sequence2` and `IsNot2` operators are examples of operators which uses the ports supplied for its own invocation when executing the embedded operators.
 
-The `TeleportMob2` operator is an example of an operator which uses an internal ports object for the execution of its embedded operators:
+The `TeleportMob2` and `Electrocute2` operators are examples of operators which uses an internal ports object for the execution of its embedded operators:
 ```
 public class TeleportMob2 implements Operator2 {
 
