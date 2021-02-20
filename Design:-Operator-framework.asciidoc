@@ -331,6 +331,7 @@ Example usage:
 
   Operators2.run(ports, op);
 ```
+
 # Entity operators
 
 ## FindEntities2
