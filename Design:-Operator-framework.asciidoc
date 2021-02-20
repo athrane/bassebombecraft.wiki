@@ -301,6 +301,16 @@ Example usage:
 
 ## Sequence2
 Operator which which executes a list of embedded operators in sequence.
+The operator implementation uses the `Operators2.run(..)` method, and if any executed operator reports an execution failure the execution of the sequence is aborted:
+```
+public class Sequence2 implements Operator2 {
+
+  @Override
+  public void run(Ports ports) {
+    Operators2.run(ports, operators);
+  }
+}
+```
 
 ### Ports
 No input ports are required.
@@ -323,6 +333,18 @@ Example usage:
 ```
 
 ## ApplyTo2
+
+### Ports
+No input ports are required.
+
+### Example
+Example usage:
+```
+  Ports ports = getInstance();
+  Operator2 op = new NullOp2();
+  Operators2.run(ports, op);
+```
+
 
 ### Ports
 
