@@ -331,7 +331,20 @@ Example usage:
 
   Operators2.run(ports, op);
 ```
+# Entity operators
 
+## FindEntities2
+Operator which finds a set of `LivingEntity` within vicinity to a position.
+
+### Ports
+TODO:
+
+### Example
+Example usage:
+```
+TODO:
+```
+ 
 ## ApplyOperatorToEntity2
 Operator which applies all entity object from the input set to embedded operator.
 Each entity in the input set are applied in sequence to operator.
