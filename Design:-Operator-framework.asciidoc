@@ -342,6 +342,7 @@ The embedded operators are supplied using the constructor.
 
 ### Ports
 The operator requires two input ports:
+
 * Function to get the set of entities that the operator is applied to.
 * Function to set the current entity in the ports.
 
@@ -350,8 +351,7 @@ Example usage:
 ```
   Ports ports = getInstance();
   Operator2 aoeOp = new AddDamage2(getFnGetEntity1(), getFnGetEntity2(), 10);
-  BiConsumer<Ports, Entity> bcSetTarget = getBcSetEntity2();
-  Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), bcSetTarget, aoeOp));
+  Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), getBcSetEntity2(), aoeOp));
   Operators2.run(ports, op);
 ```
 
