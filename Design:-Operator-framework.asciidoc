@@ -285,15 +285,42 @@ public class TeleportMob2 implements Operator2 {
 # Core operators
 
 ## NullOp2
-The NO-OP operator. Operator which does nothing.
+The NO-OP operator. An operator which does nothing.
 
 ### Ports
 No input ports are required.
 No ports are updated by the operator.
 
+### Example
+Example usage:
+```
+  Ports ports = getInstance();
+  Operator2 op = new NullOp2();
+  Operators2.run(ports, op);
+```
+
 ## Sequence2
+Operator which which executes a list of embedded operators in sequence.
 
 ### Ports
+No input ports are required.
+The embedded operators are supplied using the constructor. 
+
+### Example
+Example usage:
+```
+  static Supplier<Operator2> splArrowsOp = () -> {
+    Operator2 formationOp = new TrifurcatedProjectileFormation2();
+    Operator2 projectileOp = new ShootArrowProjectile2();
+    return new Sequence2(formationOp, projectileOp);
+  };
+
+  Ports ports = getInstance();
+
+  // add input to ports
+
+  Operators2.run(ports, op);
+```
 
 ## ApplyTo2
 
