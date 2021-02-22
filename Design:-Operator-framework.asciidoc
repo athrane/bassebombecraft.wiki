@@ -467,3 +467,10 @@ Implementation of the `Job` interface which executes an embedded operator as a j
 The ports is supplied as constructor argument.
 
 The ports is reused for all invocations of the job (and thus the operator).
+
+## Reusable functions and predicates
+
+The class `bassebombecraft.function.Predicates` implements reusable predicates.
+
+The class `bassebombecraft.function.Functions` implements reusable functions.
+
