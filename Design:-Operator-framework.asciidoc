@@ -470,7 +470,7 @@ The ports is reused for all invocations of the job (and thus the operator).
 
 ## Reusable functions and predicates
 
-The class `bassebombecraft.function.Predicates` implements reusable predicates.
+The class `bassebombecraft.util.function.Predicates` implements reusable predicates.
 
-The class `bassebombecraft.function.Functions` implements reusable functions.
+The class `bassebombecraft.util.function.Functions` implements reusable functions.
 
