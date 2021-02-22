@@ -347,8 +347,8 @@ TODO:
 ```
  
 ## ApplyOperatorToEntity2
-Operator which applies all entity object from the input set to embedded operator.
-Each entity in the input set are applied in sequence to operator.
+Operator which applies all entity objects from the input set to embedded operator.
+Each entity in the input set are applied in sequence to the operator.
 
 Any report of failed execution by the operator is ignored.
 
@@ -359,6 +359,9 @@ The operator requires two input ports:
 
 * Function to get the set of entities that the operator is applied to.
 * Function to set the current entity in the ports.
+
+The `Ports` object used to invoke the operator is (alos) used to invoke the embedded operator. 
+An separate `Ports` instance isn't used to invoke the embedded operator.
 
 ### Example
 Example usage:
