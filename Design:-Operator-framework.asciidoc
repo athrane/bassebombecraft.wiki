@@ -301,7 +301,8 @@ Example usage:
 
 ## Sequence2
 Operator which which executes a list of embedded operators in sequence.
-The operator implementation uses the `Operators2.run(..)` method, and if any executed operator reports an execution failure the execution of the sequence is aborted:
+
+The operator implementation uses the `Operators2.run(..)` method, and if any executed operator reports an execution failure then the execution of the sequence is aborted:
 ```
 public class Sequence2 implements Operator2 {
 
@@ -337,13 +338,38 @@ Example usage:
 ## FindEntities2
 Operator which finds a set of `LivingEntity` within vicinity to a position.
 
+The operator supports searching using filtering `Predicate` to eliminate found candidates.
+
 ### Ports
-TODO:
+The operator requires these input ports:
+
+* Function to get position to search from.
+* Function to get world.
+* Function to get predicate for entity exclusion during entity search.
+* Function to get search range for entities.
+
+The operator requires these output ports:
+
+* Function to set the found entities in the port.
 
 ### Example
 Example usage:
 ```
-TODO:
+  // FindEntities2: get source position from source entity
+  Function<Ports, BlockPos> fnGetSourcePos = p -> applyV(fnGetSource, p).getPosition();
+
+  // FindEntities2: get world from source entity
+  Function<Ports, World> fnGetWorld = p -> applyV(fnGetSource, p).getEntityWorld();
+
+  // FindEntities2: get function to create exclusion predicate using the true source entity
+  Function<Ports, Predicate<Entity>> fnGetPredicate = p -> hasDifferentIds(applyV(fnGetTrueSource, p));
+
+  // FindEntities2: get search range from configuration
+  Function<Ports, Integer> fnGetRange = p -> electrocuteAoeRange.get().intValue();
+
+  Ports ports = getInstance();
+  op = new FindEntities2(fnGetSourcePos, fnGetWorld, fnGetPredicate, fnGetRange, getBcSetEntities1());
+  Operators2.run(ports, op);
 ```
  
 ## ApplyOperatorToEntity2
@@ -355,12 +381,12 @@ Any report of failed execution by the operator is ignored.
 The embedded operators are supplied using the constructor. 
 
 ### Ports
-The operator requires two input ports:
+The operator requires these input ports:
 
 * Function to get the set of entities that the operator is applied to.
 * Function to set the current entity in the ports.
 
-The `Ports` object used to invoke the operator is (alos) used to invoke the embedded operator. 
+The `Ports` object used to invoke the operator is (also) used to invoke the embedded operator. 
 An separate `Ports` instance isn't used to invoke the embedded operator.
 
 ### Example
