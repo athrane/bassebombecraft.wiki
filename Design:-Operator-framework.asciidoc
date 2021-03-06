@@ -258,15 +258,18 @@ A use case for this is an operator which implements a conditional piece of logic
 ## Conditional execution of operators
 If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
 
-## Remember to reset the result if the the port is reused
+## Remember to reset the result if the the ports is reused
 If the ports is reused across invocations of a sequence of operators, then the first operator in the sequence must reset the state. The state is reset by setting it to successful, since it will enable execution of the remaining operators in the sequence (until a failed execution is reported).
 Example: 
 
 * A sequence is defined and executed continuously reusing the same ports instance. 
 * The sequence consist of 3 operators OP0, OP1 and OP2.
-* During execution of the sequence the operator OP1 sets the result as failed. Then execution is of OP2 is skipped.
+* During execution of the sequence the operator OP1 sets the result as failed. Then execution of OP2 is skipped.
 * The next time the execution of the sequence is started then `Operators.run(..)` method will execute the first operator and the skip execution due to failed result still stored in the ports from the previous execution.
 * If the intention is to start execution from a fresh state then the first operator, i.e. OP0 must must reset the result by setting the result state to successful.
+
+The result either be reset by invoking `ports.setResultAsSucces()` in the first operator in the sequence.
+Alternatively, use the operator `ResetResult2` as the operator in the sequence.
 
 ## Embedded execution of operators within operators
 An operator can implement embedded execution of other operators.
@@ -324,7 +327,7 @@ Example usage:
 ```
 
 ## Sequence2
-Operator which which executes a list of embedded operators in sequence.
+Operator which executes a list of embedded operators in sequence.
 
 The operator implementation uses the `Operators2.run(..)` method, and if any executed operator reports an execution failure then the execution of the sequence is aborted:
 ```
@@ -356,6 +359,10 @@ Example usage:
 
   Operators2.run(ports, op);
 ```
+
+## ResetResult2
+Operator which ....
+
 
 # Entity operators
 
