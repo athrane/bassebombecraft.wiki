@@ -418,8 +418,10 @@ When the item is right clicked the ports is updated with:
 
 ### ExecuteOperatorOnInvoker2
 
-Implementation of `InventoryItemActionStrategy` which executes embedded operators
-Strategy is invoked when target is invoker.
+Implementation of `InventoryItemActionStrategy` which executes embedded operators when the stategy is executed.
+The strategy is invoked when target is equal to the invoker.
+The strategy id created with the operator and the ports as input.
+The ports is reused across invocations.
 
 #### Ports
 The ports is updated with the world and the invoker entity.
@@ -427,7 +429,7 @@ The ports is updated with the world and the invoker entity.
 ### ExecuteOperatorOnTarget2
 
 Implementation of `InventoryItemActionStrategy` which executes embedded operators.
-Strategy is invoked when target isn't invoker.
+The strategy is invoked when target is equal to the invoker.
 
 #### Ports
 The ports is updated with the world, the invoker entity and the target entity.
