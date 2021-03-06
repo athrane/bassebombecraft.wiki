@@ -232,17 +232,41 @@ static Supplier<Operator2> splOp = () -> {
 ```
 
 ## Using a functional interface to setup a sequence of operators
+
 TODO: Describe the usage of splOp.get() to get a create a sequence...
-TODO: DEscribe creation using "chacheD" instances as in the blockdirectiveEventHander and Electrocute2.
+
+TODO: Describe creation using `cacheD` instances as in the blockdirectiveEventHander and Electrocute2.
 
 ## Execution results
-Operators can store the result of their execution in the ports.
+Operators can optionally signal the result of their execution in the ports.
 The result can either be successful or failed.
+A successful result can be signaled using the `setResultAsSucces()` method:
+```
+public class IsFrequencyIsActive2 implements Operator2 {
+
+  @Override
+  public void run(Ports ports) {
+    if (getProxy().getServerFrequencyRepository().isActive(frequency))
+      ports.setResultAsSucces();
+    else  ports.setResultAsFailed();
+  }
+}
+```
 
 A use case for this is an operator which implements a conditional piece of logic to determine if the prerequisites is available for execution of operators in the sequence which updates state.
 
 ## Conditional execution of operators
 If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
+
+## Remember to reset the result if the the port is reused
+If the ports is reused across invocations of a sequence of operators, then the first operator in the sequence must reset the state. The state is reset by setting it to successful, since it will enable execution of the remaining operator (until a failed execution is reported).
+Example: 
+
+* A sequence is defined and executed continuously reusing the same ports instance. 
+* The sequence consist of 3 operators OP0, OP1 and OP2.
+* During execution of the sequence the operator OP1 sets the result as failed. Then execution is of OP2 is skipped.
+* The next time the execution of the sequence is started then `Operators.run(..)` method will execute the first operator and the skip execution due to failed result still stored in the ports from the previous execution.
+* If the intention is to start execution from a fresh state then the first operator, i.e. OP0 must must reset the result by setting the result state to successful.
 
 ## Embedded execution of operators within operators
 An operator can implement embedded execution of other operators.
