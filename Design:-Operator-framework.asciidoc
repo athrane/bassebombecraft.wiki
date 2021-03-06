@@ -259,7 +259,7 @@ A use case for this is an operator which implements a conditional piece of logic
 If an operator in a sequence updates the ports with a failed execution result then the execution of the remaining part of the sequence is skipped.
 
 ## Remember to reset the result if the the port is reused
-If the ports is reused across invocations of a sequence of operators, then the first operator in the sequence must reset the state. The state is reset by setting it to successful, since it will enable execution of the remaining operator (until a failed execution is reported).
+If the ports is reused across invocations of a sequence of operators, then the first operator in the sequence must reset the state. The state is reset by setting it to successful, since it will enable execution of the remaining operators in the sequence (until a failed execution is reported).
 Example: 
 
 * A sequence is defined and executed continuously reusing the same ports instance. 
