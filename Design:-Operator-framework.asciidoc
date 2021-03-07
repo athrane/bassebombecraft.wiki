@@ -363,6 +363,15 @@ Example usage:
   Operators2.run(ports, op);
 ```
 
+Example usage where the result is reset prior to execution:
+```
+  static Supplier<Operator2> splOp = () -> {
+    .. 
+    return new Sequence2(true, ..);
+  };
+```
+
+
 ## ResetResult2
 Operator which resets the result state in the ports.
 Useful for resetting the result state for conditional execution of operators in a sequence where the ports are reused across invocations.
