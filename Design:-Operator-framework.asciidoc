@@ -364,8 +364,12 @@ Example usage:
 ```
 
 ## ResetResult2
-Operator which ....
+Operator which resets the result state in the ports.
+Useful for resetting the result state for conditional execution of operators in a sequence where the ports are reused across invocations.
 
+### Ports
+No input ports are required.
+The result state in is set as successful by the operator.
 
 # Entity operators
 
