@@ -268,8 +268,11 @@ Example:
 * The next time the execution of the sequence is started then `Operators.run(..)` method will execute the first operator and the skip execution due to failed result still stored in the ports from the previous execution.
 * If the intention is to start execution from a fresh state then the first operator, i.e. OP0 must must reset the result by setting the result state to successful.
 
-The result either be reset by invoking `ports.setResultAsSucces()` in the first operator in the sequence.
-Alternatively, use the operator `ResetResult2` as the operator in the sequence.
+The result can be reset in multiple ways:
+
+* The result can be reset by invoking `ports.setResultAsSucces()` in the first operator in the sequence.
+* The result can be reset by using the operator `ResetResult2` as the first operator in the sequence.
+* The result can be reset by specifying the sequence to be reset when creating the sequence. The `Sequence2` operator implements as constructor where it ca neb defined the the sequence should be reset prior to invocation.
 
 ## Embedded execution of operators within operators
 An operator can implement embedded execution of other operators.
