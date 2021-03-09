@@ -1,5 +1,5 @@
 
-This page describes the operator framework used to implement game logic in the BasseBombeCraft mod.
+This page describes the operator framework version 2, used to implement game logic in the BasseBombeCraft mod.
 
 # Introduction
 
