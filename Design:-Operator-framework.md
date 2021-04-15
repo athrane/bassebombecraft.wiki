@@ -487,6 +487,29 @@ Example usage:
   Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), getBcSetEntity2(), aoeOp));
   Operators2.run(ports, op);
 ```
+## LazyInitStaticOp2
+Operator which support lazy initialization of an operator from a initializer function.
+
+### Ports
+No input ports are required.
+No ports are updated by the operator.
+Ports required by the lazy initialized operator must be setup and it may update the ports.
+
+### Example
+```
+  static Supplier<Operator2> splDecoyOp = () -> {
+    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
+    BiConsumer<Ports, EffectInstance> bcSetEffectInstance = getBcSetEffectInstance1();
+    return new Sequence2(new SpawnDecoy2(), new AddEffect2(fnGetTarget, bcSetEffectInstance,
+      RECEIVE_AGGRO_EFFECT.get(), receiveAggroEffectDuration.get(), receiveAggroEffectAmplifier.get()));
+  };
+
+  static final Operator2 decoyOp = of(splDecoyOp);
+
+  .. 
+
+  run(ports, decoyOp);
+```
 
 # Usage in items
 
