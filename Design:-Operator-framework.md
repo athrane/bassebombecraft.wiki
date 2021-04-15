@@ -243,12 +243,12 @@ static Supplier<Operator2> splOp = () -> {
 };
 ```
 
-The sequence can be initialized into a static field to avoid re-creating the sequence every it should be invoked:
+The sequence can be initialized into a static field to avoid re-creating the sequence every time it is invoked:
 ```
 static final Operator2 op = splOp.get();
 ```
 
-In some cases the usage if static the function to create the sequence can cause class loading issues. 
+In some cases, the usage of the static sequence initializer function can cause class loading issues. 
 This is the case if the operators in the sequence requires access to configuration values:
 ```
   static Supplier<Operator2> splDecoyOp = () -> {
@@ -260,7 +260,7 @@ This is the case if the operators in the sequence requires access to configurati
 ```
 
 To avoid the class loading issues use the `LazyInitStaticOp` operator.
-Define the static function for creation to create a sequence:
+Define the static sequence initializer function:
 ```
   static Supplier<Operator2> splDecoyOp = () -> {
     Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
@@ -270,7 +270,7 @@ Define the static function for creation to create a sequence:
   };
 ```
 
-Define a static field using the `LazyInitStaticOp` operator which references the sequence initializer function without invoking it.
+Define a static field using the `LazyInitStaticOp` operator. In the factory method for `LazyInitStaticOp` operator the sequence initializer function can be referenced. But the operator will not invoke the function yet.
 ```
 static final Operator2 decoyOp = of(splDecoyOp);
 ```
