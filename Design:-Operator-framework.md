@@ -275,7 +275,7 @@ Define a static field using the `LazyInitStaticOp` operator. In the factory meth
 static final Operator2 decoyOp = of(splDecoyOp);
 ```
 
-Use the function at runtime as any other operator. The operator will create the sequence on the first invocation thus avoiding the class loader issues:
+Use the function at runtime as any other operator. The operator will invoke the initializer function on the first invocation and create the sequence. And thus avoiding the class loader issues:
 ```
 run(ports, decoyOp);
 ```
