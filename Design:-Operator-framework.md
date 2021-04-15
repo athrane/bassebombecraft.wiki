@@ -243,7 +243,7 @@ static Supplier<Operator2> splOp = () -> {
 };
 ```
 
-The sequence can be initialized into a static field:
+The sequence can be initialized into a static field to avoid re-creating the sequence every it should be invoked:
 ```
 static final Operator2 op = splOp.get();
 ```
