@@ -259,7 +259,7 @@ This is the case if the operators in the sequence requires access to configurati
   };
 ```
 
-To avoid the class loading issues use the `LazyInitStaticOp` operator.
+To avoid the class loading issues use the `LazyInitOp2` operator.
 Define the static sequence initializer function:
 ```
   static Supplier<Operator2> splDecoyOp = () -> {
@@ -270,7 +270,7 @@ Define the static sequence initializer function:
   };
 ```
 
-Define a static field using the `LazyInitStaticOp` operator. In the factory method for `LazyInitStaticOp` operator the sequence initializer function can be referenced. But the operator will not invoke the function yet.
+Define a static field using the `LazyInitOp2` operator. In the factory method for `LazyInitOp2` operator the sequence initializer function can be referenced. But the operator will not invoke the function yet.
 ```
 static final Operator2 decoyOp = of(splDecoyOp);
 ```
@@ -487,7 +487,7 @@ Example usage:
   Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), getBcSetEntity2(), aoeOp));
   Operators2.run(ports, op);
 ```
-## LazyInitStaticOp2
+## LazyInitOp2
 Operator which support lazy initialization of an operator from a initializer function.
 
 ### Ports
