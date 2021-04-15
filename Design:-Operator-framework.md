@@ -231,7 +231,29 @@ static Supplier<Operator2> splOp = () -> {
 };
 ```
 
-## Using a functional interface to setup a sequence of operators
+## Using a functional interface to setup a `sequence` of operators
+
+A sequence can be implemented using a static function which creates the sequence:
+```
+static Supplier<Operator2> splOp = () -> {
+  Operator2 formationOp = new RandomSingleProjectileFormation2();
+  Operator2 projectileOp = new ShootCircleProjectile2();
+  Operator2 modifierOp = new TagProjectileWithProjectileModifier(getFnGetEntities1(), p -> TeleportInvoker2.NAME);
+  return new Sequence2(formationOp, projectileOp, modifierOp);
+};
+```
+
+The sequence can be initialized into a static field:
+```
+static final op = splOp.get();
+```
+
+In some cases the usage if static the function to create the sequence can cause class loading issues. 
+This is the case if the operators in the sequence requires access to configuration values.
+
+To avoid the class loading issus
+
+
 
 TODO: Describe the usage of splOp.get() to get a create a sequence...
 
