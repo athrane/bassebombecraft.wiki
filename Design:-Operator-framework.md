@@ -231,12 +231,12 @@ static Supplier<Operator2> splOp = () -> {
 };
 ```
 
-## Using a functional interface to setup a `sequence` of operators
+## Using a functional interface to setup a sequence of operators
 
 A sequence can be implemented using a static function which creates the sequence:
 ```
 static Supplier<Operator2> splOp = () -> {
-  Operator2 formationOp = new RandomSingleProjectileFormation2();
+  Operator2 formationOp = ..
   Operator2 projectileOp = new ShootCircleProjectile2();
   Operator2 modifierOp = new TagProjectileWithProjectileModifier(getFnGetEntities1(), p -> TeleportInvoker2.NAME);
   return new Sequence2(formationOp, projectileOp, modifierOp);
@@ -245,19 +245,40 @@ static Supplier<Operator2> splOp = () -> {
 
 The sequence can be initialized into a static field:
 ```
-static final op = splOp.get();
+static final Operator2 op = splOp.get();
 ```
 
 In some cases the usage if static the function to create the sequence can cause class loading issues. 
-This is the case if the operators in the sequence requires access to configuration values.
+This is the case if the operators in the sequence requires access to configuration values:
+```
+  static Supplier<Operator2> splDecoyOp = () -> {
+    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
+    BiConsumer<Ports, EffectInstance> bcSetEffectInstance = getBcSetEffectInstance1();
+    return new Sequence2(new SpawnDecoy2(), new AddEffect2(fnGetTarget, bcSetEffectInstance,
+      RECEIVE_AGGRO_EFFECT.get(), receiveAggroEffectDuration.get(), receiveAggroEffectAmplifier.get()));
+  };
+```
 
-To avoid the class loading issus
+To avoid the class loading issues use the `LazyInitStaticOp` operator.
+Define the static function for creation to create a sequence:
+```
+  static Supplier<Operator2> splDecoyOp = () -> {
+    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
+    BiConsumer<Ports, EffectInstance> bcSetEffectInstance = getBcSetEffectInstance1();
+    return new Sequence2(new SpawnDecoy2(), new AddEffect2(fnGetTarget, bcSetEffectInstance,
+      RECEIVE_AGGRO_EFFECT.get(), receiveAggroEffectDuration.get(), receiveAggroEffectAmplifier.get()));
+  };
+```
 
+Define a static field using the `LazyInitStaticOp` operator which references the sequence initializer function without invoking it.
+```
+static final Operator2 decoyOp = of(splDecoyOp);
+```
 
-
-TODO: Describe the usage of splOp.get() to get a create a sequence...
-
-TODO: Describe creation using `cacheD` instances as in the blockdirectiveEventHander and Electrocute2.
+Use the function at runtime as any other operator. The operator will create the sequence on the first invocation thus avoiding the class loader issues:
+```
+run(ports, decoyOp);
+```
 
 ## Execution results
 Operators can optionally signal the result of their execution in the ports.
