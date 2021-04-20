@@ -414,7 +414,6 @@ Example usage where the result is reset prior to execution:
   };
 ```
 
-
 ## ResetResult2
 Operator which resets the result state in the ports.
 Useful for resetting the result state for conditional execution of operators in a sequence where the ports are reused across invocations.
@@ -422,6 +421,31 @@ Useful for resetting the result state for conditional execution of operators in 
 ### Ports
 No input ports are required.
 The result state in is set as successful by the operator.
+
+## LazyInitOp2
+Operator which support lazy initialization of an operator from a initializer function.
+
+### Ports
+No input ports are required.
+No ports are updated by the operator.
+Ports required by the lazy initialized operator must be setup and it may update the ports.
+
+### Example
+```
+  static Supplier<Operator2> splDecoyOp = () -> {
+    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
+    BiConsumer<Ports, EffectInstance> bcSetEffectInstance = getBcSetEffectInstance1();
+    return new Sequence2(new SpawnDecoy2(), new AddEffect2(fnGetTarget, bcSetEffectInstance,
+      RECEIVE_AGGRO_EFFECT.get(), receiveAggroEffectDuration.get(), receiveAggroEffectAmplifier.get()));
+  };
+
+  static final Operator2 decoyOp = of(splDecoyOp);
+
+  .. 
+
+  run(ports, decoyOp);
+```
+
 
 # Entity operators
 
@@ -487,29 +511,11 @@ Example usage:
   Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), getBcSetEntity2(), aoeOp));
   Operators2.run(ports, op);
 ```
-## LazyInitOp2
-Operator which support lazy initialization of an operator from a initializer function.
 
-### Ports
-No input ports are required.
-No ports are updated by the operator.
-Ports required by the lazy initialized operator must be setup and it may update the ports.
+# Sound operators
 
-### Example
-```
-  static Supplier<Operator2> splDecoyOp = () -> {
-    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
-    BiConsumer<Ports, EffectInstance> bcSetEffectInstance = getBcSetEffectInstance1();
-    return new Sequence2(new SpawnDecoy2(), new AddEffect2(fnGetTarget, bcSetEffectInstance,
-      RECEIVE_AGGRO_EFFECT.get(), receiveAggroEffectDuration.get(), receiveAggroEffectAmplifier.get()));
-  };
-
-  static final Operator2 decoyOp = of(splDecoyOp);
-
-  .. 
-
-  run(ports, decoyOp);
-```
+## PlaySound2
+Operator which can play a sound effect.
 
 # Usage in items
 
