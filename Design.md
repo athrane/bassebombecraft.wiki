@@ -47,8 +47,6 @@ public void setupClientSideRendering() throws UnsupportedOperationException {
 
 # Registration
 
-## Registration of entities
-
 ## Registration of particles
 
 Particles are registered using a `DeferredRegister`. 
@@ -225,6 +223,43 @@ public class ServerProxy implements Proxy {
     CONTAINER_REGISTRY.register(modEventBus);
   }
 ```
+
+## Registration of items
+Items are registered using a `DeferredRegister`. 
+
+### Registration of items using deferred register
+The deferred register is defined in the class `RegisteredItems`.
+The class is used for definition of items.
+Items are used at client and server.
+The deferred registry is initiated from the main mod class. 
+
+## Registration of Sounds 
+Sounds are registered using a `DeferredRegister`. 
+
+### Registration of sounds using deferred register
+The deferred register is defined in the class `RegisteredSounds`.
+The class is used for definition of sounds.
+Sounds are used at client and server.
+The deferred registry is initiated from the main mod class. 
+
+## Registration of effects 
+Effects are registered using a `DeferredRegister`. 
+
+### Registration of effects using deferred register
+The deferred register is defined in the class `RegisteredEffects`.
+The class is used for definition of effects.
+Effects are used at client and server.
+The deferred registry is initiated from the main mod class. 
+
+## Registration of potions
+Potions are registered using a `DeferredRegister`. 
+
+### Registration of potions using deferred register
+The deferred register is defined in the class `RegisteredPotions`.
+The class is used for definition of potions.
+Potions are used at client and server.
+The deferred registry is initiated from the main mod class. 
+
 
 # Item with GUI containers
 
