@@ -54,7 +54,7 @@ Particles are registered using a `DeferredRegister`.
 ### Registration of particles using deferred register
 The deferred register is defined in the class `RegisteredParticles`.
 The class is used for definition of particles.
-Particles are a client side thing only and control of the class loading should only be triggered when the deferred registry is initiated from the main mod class. The deferred initialisation is delegated to the (client) proxy:
+Particles are a client side thing only and control of the class loading should only be triggered when the deferred registry is initiated from the main mod class. The deferred initialisation is done at server and client (?!):
 
 ```
 public class RegisteredParticles {
@@ -83,25 +83,19 @@ public class BassebombeCraft {
 
     IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
     modEventBus.addListener(clientSetupEventHandler);
-    
-    // do deferred registration of particles
-    proxy.doDeferredRegistration(modEventBus);
+
+    // do deferred registration of objects
+    PARTICLE_REGISTRY.register(modEventBus);
+    CONTAINER_REGISTRY.register(modEventBus);
+    ITEMS_REGISTRY.register(modEventBus);
+    SOUNDS_REGISTRY.register(modEventBus);
+    EFFECT_REGISTRY.register(modEventBus);
+    POTION_REGISTRY.register(modEventBus);    
   }
 }
 ```
 
-Implementation of the actual registration in the client proxy:
-```
-public class ClientProxy implements Proxy {
-
-  @Override
-  public void doDeferredRegistration(IEventBus modEventBus) {
-    ...
-    PARTICLES.register(modEventBus);
-  }
-```
-
-### Definition of particle type using registry object
+I### Definition of particle type using registry object
 A `RegistryObject` is defined for each particle in the class `RegisteredParticles`:
 
 ```
@@ -164,9 +158,7 @@ Containers are registered using a `DeferredRegister`.
 The deferred register is defined in the class `RegisteredContainers`.
 The class is used for definition of containers.
 Particles are used at client and server.
-The deferred registry is initiated from the main mod class. 
-The deferred initialisation is delegated to both (client and server) proxies:
-
+The deferred registry is initiated from the main mod class, see registration of particles for initialisation in the main mod class.
 ```
 public class RegisteredContainers {
 
@@ -176,52 +168,6 @@ public class RegisteredContainers {
     .register(CompositeMagicItemContainer.NAME.toLowerCase(),
       () -> IForgeContainerType.create(CompositeMagicItemContainer::new));
 }
-```
-
-The actual registration is initiated from the main mod class:
-```
-public class BassebombeCraft {
-
-  public BassebombeCraft() {
-    try {
-      EVENT_BUS.register(this);
-      loadConfig();
-    } catch (ExceptionInInitializerError e) {
-      reportAndLogException(e);
-      throw e;
-    } catch (Exception e) {
-      reportAndLogException(e);
-      throw e;
-    }
-
-    IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
-    modEventBus.addListener(clientSetupEventHandler);
-    
-    // do deferred registration of objects
-    proxy.doDeferredRegistration(modEventBus);
-  }
-}
-```
-
-Implementation of the actual registration in the client proxy:
-```
-public class ClientProxy implements Proxy {
-
-  @Override
-  public void doDeferredRegistration(IEventBus modEventBus) {
-    ...
-    CONTAINER_REGISTRY.register(modEventBus);
-  }
-```
-
-Implementation of the actual registration in the server proxy:
-```
-public class ServerProxy implements Proxy {
-
-  @Override
-  public void doDeferredRegistration(IEventBus modEventBus) {
-    CONTAINER_REGISTRY.register(modEventBus);
-  }
 ```
 
 ## Registration of items
