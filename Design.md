@@ -179,7 +179,7 @@ The class is used for definition of items.
 Items are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-## Registration of Sounds 
+## Registration of sounds 
 Sounds are registered using a `DeferredRegister`. 
 
 ### Registration of sounds using deferred register
@@ -206,6 +206,16 @@ The class is used for definition of potions.
 Potions are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
+## Registration of custom entity attribute 
+Potions are registered using a `DeferredRegister`. 
+
+### Registration of attributes using deferred register
+The deferred register is defined in the class `RegisteredAttributes`.
+The class is used for definition of custom entity attributes.
+Attributes are used at client and server.
+The deferred registry is initiated from the main mod class. 
+
+A custom entity attributes must also be added to all vanilla entiries in the event handler `EntityAttributeEventHandler`.
 
 # Item with GUI containers
 
