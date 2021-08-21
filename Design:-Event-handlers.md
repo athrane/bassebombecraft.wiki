@@ -7,6 +7,9 @@ The added attributes are registered in the class `RegisteredAttributes`.
 
 The `EntityAttributeModificationEvent` is used to register the attributes with the entities.
 
+The `EntityAttributeModificationEvent` event is handled by the mod event bus, so the event handler is registered 
+with the mod event bus.
+
 ## CharmedMobEventHandler (logical server)
 Class `bassebombecraft.event.charm.CharmedMobEventHandler` 
 implements management charmed mobs:
