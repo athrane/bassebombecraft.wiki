@@ -206,7 +206,7 @@ The class is used for definition of potions.
 Potions are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-## Registration of custom entity attribute 
+## Registration of custom entity attributes 
 Potions are registered using a `DeferredRegister`. 
 
 ### Registration of attributes using deferred register
