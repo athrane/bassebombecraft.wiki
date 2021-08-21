@@ -1,5 +1,12 @@
 # Event handlers
 
+## EntityAttributeEventHandler (logical server)
+Class `bassebombecraft.event.entity.attribute.EntityAttributeEventHandler` 
+implements addition/registration of custom entity attributes to all entities. 
+The added attributes are registered in the class `RegisteredAttributes`. 
+
+The `EntityAttributeModificationEvent` is used to update the handler for particles.
+
 ## CharmedMobEventHandler (logical server)
 Class `bassebombecraft.event.charm.CharmedMobEventHandler` 
 implements management charmed mobs:
