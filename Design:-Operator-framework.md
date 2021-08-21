@@ -511,6 +511,27 @@ Example usage:
   Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), getBcSetEntity2(), aoeOp));
   Operators2.run(ports, op);
 ```
+## SetEntityAttribute2
+Operator which sets the value of an entity attribute.
+
+If the attribute isn't a vanilla attribute then the attribute must be defined in the class `RegisteredAttributes` 
+and it must be added to entities in the class `EntityAttributeEventHandler`.
+
+### Ports
+The operator requires these input ports:
+
+* Function to get the entity on which the attribute is set.
+* The attribute to set.
+* The value to set.
+
+### Example
+Example usage:
+```
+  static Supplier<Operator2> splOp = () -> {
+    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
+    return new SetEntityAttribute2(fnGetTarget, RESPAWN_ATTRIBUTE.get(), MARKER_ATTRIBUTE_IS_SET);
+  };
+```
 
 # Sound operators
 
