@@ -10,7 +10,7 @@ Custom attributes are assigned to all vanilla entity by the event handler `Entit
 # Registered custom attributes
 These attributes are registered (and assigned to all entities):
 
-* IS_DECOY_ATTRIBUTE - implemented as a double with range [0..1]. Default value is 0 
+* IS_DECOY_ATTRIBUTE
 * RESPAWN_ATTRIBUTE
 * IS_RESPAWNED_ATTRIBUTE
 
@@ -19,12 +19,14 @@ Implemented as a double with range [0..1] but acts a boolean value. Default valu
 
 Value is set to 1 in the operator `SpawnDecoy2` to indicate entity is a decoy.
 
-Renderer class `DecoyRenderer` renders entity as a decoy if attribute is set ( ==1).
+Renderer class `DecoyRenderer` renders entity as a decoy if attribute is set (== 1).
 
 ## RESPAWN_ATTRIBUTE
 Implemented as a double with range [0..1] but acts a boolean value. Default value is 0.
 
 Value is set to 1 in the class `RespawnIdolInventoryItem` to indicate entity should respawn when killed.
+
+Event handler `RespawnEventHandler` executes operator `Respawn2` if value is set (== 1).
 
 ## IS_RESPAWNED_ATTRIBUTE
 
