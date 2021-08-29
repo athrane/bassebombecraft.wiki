@@ -3,15 +3,16 @@
 Custom sounds are defined in the configuration file `src/main/resources/assets/bassebombecraft/sounds.json`.
 
 An example of a custom sound:
-
-`  "resize_target": {`
-    `"category" : "player",`
-    `"sounds": [{`
-        `"name": "bassebombecraft:resize",`
-        `"stream": false`
-      `}`
-    `]`
-  `},`
+```
+  "resize_target": {
+    "category" : "player",
+    "sounds": [{
+        "name": "bassebombecraft:resize",
+        "stream": false
+      }
+    ]
+  },
+```
 
 The name (e.g. `resize`) must match the file name in the sound asset folder, e.g. `resize.ogg`.
 
