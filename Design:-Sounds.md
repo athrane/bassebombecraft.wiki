@@ -25,6 +25,8 @@ An example of a custom sound definitions:
   }
 ```
 
+The ID of the sound (e.g. `resize_target`) must match the name is to register the sound within the code, e.g. in the `RegisteredSounds` class.
+
 The name (e.g. `resize`) must match the file name in the sound asset folder, e.g. `resize.ogg`.
 
 Use `stream == false`. As stream == true is for long sound effects and Minecraft only supports 8 streams concurrently. In order to use `stream == false` keep the sound effects short, e.g. max 3 seconds long.
