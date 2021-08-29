@@ -46,5 +46,6 @@ These attributes are assigned:
 The class `EntityUtils` contains methods accessing and settings entity attributes.
 
 ## Using operators to access attributes
-The operator `SetEntityAttribute2` supports settings the value of an existing entity attribute. 
+The operator [SetEntityAttribute2](https://github.com/athrane/bassebombecraft/wiki/Design:-Operator-framework#setentityattribute2) 
+supports settings the value of an existing entity attribute. 
 The attribute must have been defined as an mutable attribute on an entity in order for the value assignment to work.
