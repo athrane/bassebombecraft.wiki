@@ -61,6 +61,8 @@ The class `ItemConfig` for configuration of items (e.g. books) will set it as th
 
 The class `InventoryItemConfig` for configuration of items (e.g. books) will set it as the default sound if a no-sound factory method is used.
 
+**Please notice: Even if a default is configured the item must implement logic to play the sound.**
+
 # Using operators to play sounds 
 The operator 
 [PlaySound2](https://github.com/athrane/bassebombecraft/wiki/Design:-Operator-framework#playsound2) 
