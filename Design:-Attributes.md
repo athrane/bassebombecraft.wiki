@@ -8,11 +8,22 @@ Custom attributes are defined in the class `RegisteredAttributes` where the attr
 Custom attributes are assigned to all vanilla entity by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. The purpose of the event is to add attributes to existing entity types.
 
 # Registered custom attributes
-These attributes are registered:
+These attributes are registered (and assigned to all entities):
 
-* IS_DECOY_ATTRIBUTE 
+* IS_DECOY_ATTRIBUTE - implemented as a double with range [0..1]. Default value is 0 
 * RESPAWN_ATTRIBUTE
 * IS_RESPAWNED_ATTRIBUTE
+
+## IS_DECOY_ATTRIBUTE 
+Implemented as a double with range [0..1] but acts a boolean value. 
+Default value is 0.
+Value is set to 1 in the operator `SpawnDecoy2` to indicate entity is a decoy.
+Renderer class `DecoyRenderer` renders entity as a decoy if attribute is set ( ==1).
+
+## RESPAWN_ATTRIBUTE
+
+## IS_RESPAWNED_ATTRIBUTE
+
 
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
