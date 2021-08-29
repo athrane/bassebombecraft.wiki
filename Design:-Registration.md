@@ -160,7 +160,7 @@ Potions are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
 ## Registration of custom entity attributes 
-Potions are registered using a `DeferredRegister`. 
+Attributes are registered using a `DeferredRegister`. 
 
 ### Registration of attributes using deferred register
 The deferred register is defined in the class `RegisteredAttributes`.
