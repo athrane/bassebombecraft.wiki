@@ -1,9 +1,9 @@
 
 
 # Registration of custom attributes
-See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration) for info about registration of custom entity attributes.
+A custom entity attribute is a an attribute defined by the mod.
 
-Custom attributes are defined in the class `RegisteredAttributes` where the attributes are registered using a deferred register.
+See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration) for info about registration of custom entity attributes. Custom attributes are defined in the class `RegisteredAttributes` where the attributes are registered using a deferred register.
 
 # Assignment of custom attributes
 Custom attributes are assigned to all vanilla entity by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. The purpose of the event is to add attributes to existing entity types.
