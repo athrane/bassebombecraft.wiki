@@ -5,9 +5,6 @@ A custom entity attribute is a an attribute defined by the mod.
 
 See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration) for info about registration of custom entity attributes. Custom attributes are defined in the class `RegisteredAttributes` where the attributes are registered using a deferred register.
 
-# Assignment of custom attributes
-Custom attributes are assigned to all vanilla entity by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. The purpose of the event is to add attributes to existing entity types.
-
 # Registered custom attributes
 These attributes are registered (and assigned to all entities):
 
@@ -35,6 +32,12 @@ Implemented as a double with range [0..1] but acts a boolean value. Default valu
 Value is set to 1 in the class `Respawn2` to indicate entity is a respawned entity.
 
 Renderer class `RespawnedRenderer` renders entity as a respawn if attribute is set (== 1).
+
+# Assignment of custom attributes
+Custom attributes are assigned to all vanilla entities by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. The purpose of the event is to add attributes to existing entity types.
+
+# Assignment of vanilla attributes
+Curtain vanilla attributes are assigned to certain vanilla entities to support some mod functionality. These vanilla attributes are assigned by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. 
 
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
