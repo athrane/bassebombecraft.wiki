@@ -54,8 +54,14 @@ public class RegisteredSounds {
 	}
 }
 ```
+## The default sound
+The default sound registered with the ID `default_sound` is used by the configuration classes if no other sound is defined.
 
-## Using operators to play sounds 
+The class `ItemConfig` for configuration of items (e.g. books) will set it as the default sound if the no-sound factory method is used.
+
+The class `InventoryItemConfig` for configuration of items (e.g. books) will set it as the default sound if a no-sound factory method is used.
+
+# Using operators to play sounds 
 The operator 
 [PlaySound2](https://github.com/athrane/bassebombecraft/wiki/Design:-Operator-framework#playsound2) 
 supports play back of a custom sound.
