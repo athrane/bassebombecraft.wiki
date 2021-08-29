@@ -48,7 +48,7 @@ public class BassebombeCraft {
 }
 ```
 
-I### Definition of particle type using registry object
+### Definition of particle type using registry object
 A `RegistryObject` is defined for each particle in the class `RegisteredParticles`:
 
 ```
