@@ -6,5 +6,6 @@ Custom attributes are registered by the event handler `EntityAttributeEventHandl
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
 
+## Using operators to access attributes
 The operator `SetEntityAttribute2` supports settings the value of an existing entity attribute. 
 The attribute must have been defined as an mutable attribute in order for this to work.
