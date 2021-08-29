@@ -29,7 +29,11 @@ Value is set to 1 in the class `RespawnIdolInventoryItem` to indicate entity sho
 Event handler `RespawnEventHandler` executes operator `Respawn2` if value is set (== 1).
 
 ## IS_RESPAWNED_ATTRIBUTE
+Implemented as a double with range [0..1] but acts a boolean value. Default value is 0.
 
+Value is set to 1 in the class `Respawn2` to indicate entity is a respawned entity.
+
+Renderer class `RespawnedRenderer` renders entity as a respawn if attribute is set (== 1).
 
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
