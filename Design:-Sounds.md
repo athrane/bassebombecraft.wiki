@@ -21,6 +21,11 @@ Use `stream == false`. As stream == true is for long sound effects and Minecraft
 # Placement of sound assets 
 Sound asset files (.ogg) are placed in `src/main/resources/assets/bassebombecraft/sounds`.
 
+# Registration of custom attributes
+A custom sound is a a sound defined by the mod.
+
+See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration) for info about registration of custom sounds. Custom sounds are defined in the class `RegisteredSounds` where the sounds are registered using a deferred register.
+
 
 ## Using operators to play sounds 
 The operator 
