@@ -1,4 +1,7 @@
 
+# Definition of custom entity attributes
+Custom entity attributes used by the MOD is defined 
+
 # Registration of custom attributes
 See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration) for info about registration of custom entity attributes.
 
