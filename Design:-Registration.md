@@ -169,3 +169,6 @@ Attributes are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
 A custom entity attribute must also be added to all vanilla entities in the event handler `EntityAttributeEventHandler`.
+
+The event handler `EntityAttributeEventHandler` listens for the `EntityAttributeModificationEvent` on the mod event bus.
+
