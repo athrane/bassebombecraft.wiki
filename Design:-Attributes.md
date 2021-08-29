@@ -15,12 +15,16 @@ These attributes are registered (and assigned to all entities):
 * IS_RESPAWNED_ATTRIBUTE
 
 ## IS_DECOY_ATTRIBUTE 
-Implemented as a double with range [0..1] but acts a boolean value. 
-Default value is 0.
+Implemented as a double with range [0..1] but acts a boolean value. Default value is 0.
+
 Value is set to 1 in the operator `SpawnDecoy2` to indicate entity is a decoy.
+
 Renderer class `DecoyRenderer` renders entity as a decoy if attribute is set ( ==1).
 
 ## RESPAWN_ATTRIBUTE
+Implemented as a double with range [0..1] but acts a boolean value. Default value is 0.
+
+Value is set to 1 in the class `RespawnIdolInventoryItem` to indicate entity should respawn when killed.
 
 ## IS_RESPAWNED_ATTRIBUTE
 
