@@ -1,4 +1,7 @@
 
+# Definition of custom sounds
+Custom sounds are defined in the configuration file `src/main/resources/assets/bassebombecraft/sounds.json`.
+
 
 ## Using operators to play sounds 
 The operator 
