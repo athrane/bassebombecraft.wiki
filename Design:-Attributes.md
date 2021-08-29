@@ -1,5 +1,4 @@
 
-
 # Registration of custom attributes
 A custom entity attribute is a an attribute defined by the mod.
 
