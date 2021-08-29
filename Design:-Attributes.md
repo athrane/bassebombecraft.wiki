@@ -3,7 +3,14 @@
 See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration) for info about registration of custom entity attributes.
 
 Custom attributes are registered by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event.
-The purpose of the `EntityAttributeModificationEvent` event is to add attributes to existing entity types.
+The purpose of the event is to add attributes to existing entity types.
+
+# Registered custom attributes
+These attributes are registered:
+
+* IS_DECOY_ATTRIBUTE 
+* RESPAWN_ATTRIBUTE
+* IS_RESPAWNED_ATTRIBUTE
 
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
