@@ -5,6 +5,7 @@ See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Desi
 
 Custom attributes are defined in the class `RegisteredAttributes` where the attributes are registered using a deferred register.
 
+# Assignment of custom attributes
 Custom attributes are assigned to all vanilla entity by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. The purpose of the event is to add attributes to existing entity types.
 
 # Registered custom attributes
