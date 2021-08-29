@@ -39,6 +39,9 @@ Custom attributes are assigned to all vanilla entities by the event handler `Ent
 # Assignment of vanilla attributes
 Certain vanilla attributes are assigned to certain vanilla entities to support some mod functionality. These vanilla attributes are assigned by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. 
 
+These attributes are assigned:
+* `ATTACK_DAMAGE` is assigned to `PigEntity` in the `SpawnWarPig2` operator to support a more aggressive attack value. 
+
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
 
