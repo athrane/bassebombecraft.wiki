@@ -37,7 +37,7 @@ Renderer class `RespawnedRenderer` renders entity as a respawn if attribute is s
 Custom attributes are assigned to all vanilla entities by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. The purpose of the event is to add attributes to existing entity types.
 
 # Assignment of vanilla attributes
-Curtain vanilla attributes are assigned to certain vanilla entities to support some mod functionality. These vanilla attributes are assigned by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. 
+Certain vanilla attributes are assigned to certain vanilla entities to support some mod functionality. These vanilla attributes are assigned by the event handler `EntityAttributeEventHandler` consuming the `EntityAttributeModificationEvent` event. 
 
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
