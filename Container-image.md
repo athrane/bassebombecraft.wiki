@@ -1,5 +1,5 @@
 
-# The image
+# Introduction
 A container image is created with a Minecraft server and the server version of the mod. 
 
 The image is built as part of the [build pipeline](https://github.com/athrane/bassebombecraft/wiki/Build#build-pipeline).
