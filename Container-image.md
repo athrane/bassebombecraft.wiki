@@ -6,7 +6,12 @@ The image is built as part of the [build pipeline](https://github.com/athrane/ba
 
 # Image details 
 
+The image is created from a [Docker file](https://github.com/athrane/bassebombecraft/blob/master/Dockerfile).
+
 The image is derived from the [itzg/minecraft-server](https://github.com/itzg/docker-minecraft-server) image. 
+
+The Bassebombecraft mod is added to the `/data/mods` directory.
+
 
 # Image publication 
 
