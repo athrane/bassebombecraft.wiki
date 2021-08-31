@@ -12,6 +12,9 @@ The image is derived from the [itzg/minecraft-server](https://github.com/itzg/do
 
 The Bassebombecraft mod is added to the `/data/mods` directory.
 
+The Minecraft server logging is setup using a [Log4j configuration](https://github.com/athrane/bassebombecraft/blob/master/docker-log4j2.xml). 
+All logs are stored in the `/data/logs directory`.
+(TODO: verify the log4j configuration is working)
 
 # Image publication 
 
