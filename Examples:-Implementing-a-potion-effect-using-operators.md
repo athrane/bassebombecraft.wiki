@@ -1,2 +1,2 @@
 
-See the class `WildfireEffect`.
+See the class `bassebombecraft.potion.effect.WildfireEffect`.
