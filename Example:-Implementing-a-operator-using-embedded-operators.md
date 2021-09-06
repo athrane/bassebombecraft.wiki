@@ -1,1 +1,1 @@
-.-)
+See the class `bassebombecraft.operator.entity.Electrocute2`.
