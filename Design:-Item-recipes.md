@@ -1,14 +1,12 @@
 
 # Rules for recipes
 
-
-
 ## Projectile Modifier Item
 A _projectile modifier item_ (PMI) is a composite item.
 
 The recipe should consist of:
-* A valuable item, i.e. a minecraft:prismarine_crystals
-* A cheap item, e.g. minecraft:ink_sac
+* A valuable item, i.e. a `minecraft:prismarine_crystals`
+* A cheap item, e.g. `minecraft:ink_sac`
 
 Example:
 ```
@@ -25,15 +23,17 @@ Example:
 ## Book
 
 If a book is using a feature which also exists as a _projectile modifier item_ (PMI) 
-then the book should include the PMI in the recipe.
+then the book should include the PMI in the recipe. The recipe should then consist of:
+* A book item, i.e. `minecraft:book`
+* A PMI item for the feature used by the book, e.g. `bassebombecraft:spawnsquidprojectilemodifieritem`
 
-Example:
+Example for `bassebombecraft:spawnsquidbook`:
 ```
 {
 "type": "minecraft:crafting_shapeless",
   "ingredients": [
     { "item": "minecraft:book" },
-    { "item": "bassebombecraft:spawnlavablockprojectilemodifieritem" }
+    { "item": "bassebombecraft:spawnsquidprojectilemodifieritem" }
   ],
   "result": { "item": "bassebombecraft:spawnsquidbook" }
 }
