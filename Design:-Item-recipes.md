@@ -1,7 +1,7 @@
 
-# Rules for recipes
+The page describes the rules used to construct item recipes.
 
-## Projectile modifier item (PMI)
+# Projectile modifier item (PMI)
 A _projectile modifier item_ (PMI) is a composite item.
 
 The recipe should consist of:
@@ -20,7 +20,7 @@ Example for `bassebombecraft:spawnsquidprojectilemodifieritem`:
 }
 ```
 
-## Book
+# Book
 
 If a book is using a feature which also exists as a _projectile modifier item_ (PMI) 
 then the book should include the PMI in the recipe. The recipe should then consist of:
