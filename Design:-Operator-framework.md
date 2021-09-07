@@ -445,7 +445,22 @@ Ports required by the lazy initialized operator must be setup and it may update 
 
   run(ports, decoyOp);
 ```
+# Debug operators
 
+## LogPort2
+Operator which logs the content of the ports.
+
+### Ports
+No input ports are required.
+No ports are updated by the operator.
+
+### Example
+Example usage:
+```
+  Ports ports = getInstance();
+  Operator2 op = new LogPort2();
+  Operators2.run(ports, op);
+```
 
 # Entity operators
 
