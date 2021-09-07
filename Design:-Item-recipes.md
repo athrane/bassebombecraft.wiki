@@ -1,14 +1,14 @@
 
 # Rules for recipes
 
-## Projectile Modifier Item
+## Projectile modifier item (PMI)
 A _projectile modifier item_ (PMI) is a composite item.
 
 The recipe should consist of:
 * A valuable item, i.e. a `minecraft:prismarine_crystals`
 * A cheap item, e.g. `minecraft:ink_sac`
 
-Example:
+Example for `bassebombecraft:spawnsquidprojectilemodifieritem`:
 ```
 {
   "type": "minecraft:crafting_shapeless",
