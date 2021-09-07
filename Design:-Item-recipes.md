@@ -12,6 +12,7 @@ The recipes should consist of:
 
 Example:
 
+```
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
@@ -20,7 +21,6 @@ Example:
   ],
   "result": { "item": "bassebombecraft:spawnsquidprojectilemodifieritem" }
 }
-
-
+```
 
 spawnsquidprojectilemodifieritem
