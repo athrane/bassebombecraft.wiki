@@ -528,6 +528,14 @@ public class RemoveBlockSpiralIdolInventoryItem extends GenericInventoryItem {
 }
 ```
 
+## SingleLoopIncreasingCounter2v2
+Operator which implements a counter.
+
+Behavior is identical to the `SingleLoopIncreasingCounter2` with the different that the constructor for this operator requires a function to resolve the max value.
+
+### Example
+TODO: add example
+
 # Entity operators
 
 ## FindEntities2
