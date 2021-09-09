@@ -100,7 +100,11 @@ The function interfaces is exposed as static methods in the `DefaultPorts` class
 The `DefaultPorts` class implements getter methods to all properties defines in the ports object.
 
 When a function is used to resolve data in the `run(..)` method then the value should be checked for a `null` value. 
-If the value is null then the `run(..)` method should exited:
+If the value is null then the `run(..)` method should be exited in order to avoid a null pointer exception.
+
+Use the `Operators2.applyV(..)` function to execute the data resolving function. 
+If execution of the data resolving function returns a null value then the `applyV` function will throw a `UndefinedOperatorInputException`.
+Example of using `applyV`:
 ``` 
 public class AddDamage2 implements Operator2 {
 
@@ -113,8 +117,7 @@ public class AddDamage2 implements Operator2 {
 
   @Override
   public Ports run(Ports ports) {
-    Entity source = fnGetSource.apply(ports);
-    if (source == null) return ports;
+    Entity source = applyV(fnGetSource, ports); 
     ..
 
   }
