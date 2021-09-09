@@ -462,6 +462,69 @@ Example usage:
   Operators2.run(ports, op);
 ```
 
+# Counter operators
+
+## SingleLoopIncreasingCounter2
+Operator which implements a counter.
+
+The counter is increasing to and including the max value. When the max value is reached then it isn't increased further:
+* If the counter hasn't reached the max value, the result port is updated as successful to support conditional execution of other sequential operators.
+* If the counter has reached the max value, the result port is updated as unsuccessful.
+
+The state of the counter is maintained in the {@linkplain Ports} using its counter.
+
+### Ports
+No input ports are required.
+No ports are updated by the operator.
+
+### Example
+Example usage:
+```
+/**
+ * Remove block spiral idol implementation.
+ */
+public class RemoveBlockSpiralIdolInventoryItem extends GenericInventoryItem {
+
+  public static final String ITEM_NAME = RemoveBlockSpiralIdolInventoryItem.class.getSimpleName();
+
+  static Supplier<Operator2> splOp = () -> {
+
+    // Read configuration values
+    int spiralSize = removeBlockSpiralIdolInventoryItemSpiralSize.get();
+    ParticleRenderingInfo info = createInfoFromConfig(removeBlockSpiralIdolInventoryItemParticleInfo);
+    int numberSpiralBlocks = (spiralSize * spiralSize);
+
+    // ResetSpiralOnMovement2: get position from living entity #1
+    Function<Ports, BlockPos> fnGetInvokerPos = p -> p.getLivingEntity1().getPosition();
+
+    // ResetSpiralOnMovement2: get dynamic spiral center from block position #1
+    Function<Ports, BlockPos> fnGetCenter = getFnGetBlockPosition1();
+
+    // ResetSpiralOnMovement2: set get dynamic spiral center at block position #1
+    BiConsumer<Ports, BlockPos> bcSetCenter = getBcSetBlockPosition1();
+
+    // CalculateSpiralPosition2: set calculated spiral block at block position #2
+    BiConsumer<Ports, BlockPos> bcSetSpiralPos = getBcSetBlockPosition2();
+
+    // RemoveBlock2: get calculated spiral block from block position #2
+    Function<Ports, BlockPos> fnGetSpiralPos = getFnGetBlockPosition2();
+
+    // CalculateSpiralPosition2: get world from ports.
+    Function<Ports, World> fnGetWorld = getFnWorld1();
+
+    return new Sequence2(new ResetResult2(),
+      new ResetSpiralOnMovement2(1, fnGetInvokerPos, fnGetCenter, bcSetCenter),
+      new SingleLoopIncreasingCounter2(numberSpiralBlocks - 1),
+      new CalculateSpiralPosition2(spiralSize, fnGetCenter, bcSetSpiralPos, fnGetWorld),
+      new RemoveBlock2(fnGetSpiralPos, fnGetWorld), new AddParticlesFromPosAtClient2(info, fnGetSpiralPos));
+  };
+
+  public RemoveBlockSpiralIdolInventoryItem() {
+    super(removeBlockSpiralIdolInventoryItem, new ExecuteOperatorOnInvoker2(getInstance(), splOp.get()));
+  }
+}
+```
+
 # Entity operators
 
 ## FindEntities2
