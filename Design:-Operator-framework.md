@@ -471,7 +471,7 @@ The counter is increasing to and including the max value. When the max value is 
 * If the counter hasn't reached the max value, the result port is updated as successful to support conditional execution of other sequential operators.
 * If the counter has reached the max value, the result port is updated as unsuccessful.
 
-The state of the counter is maintained in the {@linkplain Ports} using its counter.
+The state of the counter is maintained in the Ports using its counter1.
 
 ### Ports
 No input ports are required.
