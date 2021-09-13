@@ -622,6 +622,33 @@ Example usage:
   };
 ```
 
+# Potion effect operators
+
+## AddEffect2
+Operator which adds a potion effect to entity.
+The added effect is write back to the ports.
+
+### Ports
+The operator requires these input ports:
+
+* Function to get target entity.
+* function to set effect instance.
+* The effect.
+* Duration of the effect
+* The potion amplifier value
+
+### Example
+Example usage:
+```
+  static Supplier<Operator2> splDecoyOp = () -> {
+    Function<Ports, LivingEntity> fnGetTarget = getFnGetLivingEntity2();
+    BiConsumer<Ports, EffectInstance> bcSetEffectInstance = getBcSetEffectInstance1();
+    return new Sequence2(
+      new SpawnDecoy2(), 
+      new AddEffect2(fnGetTarget, bcSetEffectInstance, RECEIVE_AGGRO_EFFECT.get(), receiveAggroEffectDuration.get(), receiveAggroEffectAmplifier.get()));
+  };
+```
+
 # Sound operators
 
 ## PlaySound2
