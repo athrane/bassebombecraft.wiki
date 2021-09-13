@@ -626,13 +626,13 @@ Example usage:
 
 ## AddEffect2
 Operator which adds a potion effect to entity.
-The added effect is write back to the ports.
+The added effect is written back to the ports.
 
 ### Ports
 The operator requires these input ports:
 
 * Function to get target entity.
-* function to set effect instance.
+* Function to set effect instance.
 * The effect.
 * Duration of the effect
 * The potion amplifier value
