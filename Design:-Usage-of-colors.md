@@ -1,5 +1,12 @@
 Guideline for usage of colors in the mod.
 
+# Guidelines
+
+* White is for lightning
+* Black is for pure evil stuff
+* Red is for fire
+* Purpose is for potion effects
+* Blue is for water
 
 # Graphical effects
 Graphical effects are implemented in the class `ClientGraphicalEffectRepository`.
