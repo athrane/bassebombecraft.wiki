@@ -8,9 +8,11 @@ Guideline for usage of colors in the mod.
 * Purpose is for potion effects
 * Blue is for water
 
+## useful tool
+[RGB color picker ](https://www.rapidtables.com/web/color/RGB_Color.html)
+
 # Graphical effects
 Graphical effects are implemented in the class `ClientGraphicalEffectRepository`.
-[RGB color picker ](https://www.rapidtables.com/web/color/RGB_Color.html)
 
 List of effects:
 * Electrocute - white to yellow: (1,1,1) -> (1,1,0)
