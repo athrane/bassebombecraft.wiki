@@ -1,0 +1,1 @@
+Guideline for usage of colors in the mod.
