@@ -14,18 +14,22 @@ An operator uses a port to get a piece of data for its computation.
 
 A port used to obtain data is called an input port.
 
-A port is implemented as function which is invoked when the operator performs its computation.
+A port is implemented as function which is invoked when the operator is executed.
 
-An operator can use several (input) ports to obtain the required data for its computation.
+An operator can use several input ports to obtain the required data for its computation.
 
-An operator can only use (input) ports to obtain data.
+An operator can only use input ports to obtain data.
 
 ## An operator uses output ports to store data
-An operator is stateless but it can store a result. 
+An operator is stateless but it can store the result of its computation. 
 
 An operator uses a port to store data.
 
-A port used to obtain data is called an output port.
+A port used to store data is called an output port.
+
+A port is implemented as function which is invoked when the operator is executed.
+
+An operator should only use output ports to store data.
 
 ## Ports contains state
 A port contains state about execution.
