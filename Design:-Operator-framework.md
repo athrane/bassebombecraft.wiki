@@ -71,6 +71,11 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 ## Ports
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
+The ports defines some basic properties to support different purposes:
+* State 
+* Counter
+* Debug flag
+
 TODO: Describe the types of data in the ports, e.g. counter and successful...
 
 ## Execution
