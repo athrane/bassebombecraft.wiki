@@ -77,12 +77,20 @@ The ports defines some basic properties to support different purposes:
 * Enable debugging 
 
 ### Execution result 
-A port contains methods for setting and getting the result state of executed operators. 
+A ports object contains methods for setting and getting the result state of executed operators. 
 An operator can update the operator result state to signal the outcome of its execution.
 The use case for this is to support conditional execution of operators in a sequence.
 
+### Counter
+A ports object contains methods for setting and getting the value of a counter.
+The counter can be updated by operators to implement counter semantics.
 
-TODO: Describe the types of data in the ports, e.g. counter and successful...
+### Debugging 
+A ports object contains a flag for enabling debugging.
+Debugging is enabled by setting the flag:
+```
+  Ports ports = getInstance().enableDebug();;
+```
 
 ## Execution
 An operator and a ports object is executed using the `Operators2` class:
