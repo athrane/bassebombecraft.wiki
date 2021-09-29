@@ -70,33 +70,36 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 
 ## Ports
 A ports implements the `Ports` interface.
+The interface is implemented by the `DefaultPorts` class.
 
-Two ports implementation exists:
-* A generic `DefaultPorts` class.
-* A specific client side implementation `ClientPorts` to be used in conjunction with the client side operator execution class `ClientOperators2`. The purpose of the `ClientPorts` implementation is to allow it to define properties which isn't support server side from a class loading perspective, i.e. the classes aren't present in the server class path.
+Furthermore a more specialized client side implementation exists.
+The `Ports` interface is extended by the `ClientPorts` interface.
+The purpose is to define properties which isn't supported server side from a class loading perspective, i.e. the classes aren't present in the server class path.
+The `ClientPorts` interface is implemented by the `DefaultClientPorts` class.
+
+### Ports properties
 
 The ports defines some basic properties to support different purposes:
 * Execution result 
 * Counter
 * Enable debugging 
 
-### Execution result 
+#### Execution result 
 A ports object contains methods for setting and getting the result state of executed operators. 
 An operator can update the operator result state to signal the outcome of its execution.
 The use case for this is to support conditional execution of operators in a sequence.
 
-### Counter
+#### Counter
 A ports object contains methods for setting and getting the value of a counter.
 The counter can be updated by operators to implement counter semantics.
 
-### Debugging 
+#### Debugging 
 A ports object contains a flag for enabling debugging.
 Debugging is enabled by setting the flag:
 ```
   Ports ports = getInstance().enableDebug();;
 ```
-Enabling debugging is an intrusive feature since it will log a lot of information.
-
+Enabling debugging is an intrusive feature since it will log a lot of information about the call stack and port contents.
 
 ## Execution
 An operator and a ports object is executed using the `Operators2` class:
