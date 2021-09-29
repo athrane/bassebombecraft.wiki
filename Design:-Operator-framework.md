@@ -1,5 +1,5 @@
 
-This page describes the operator framework version 2, used to implement game logic in the BasseBombeCraft mod.
+This page describes the operator framework version 2. The framework is used to implement game logic in the BasseBombeCraft mod.
 
 # Introduction
 
@@ -72,9 +72,15 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
 
 The ports defines some basic properties to support different purposes:
-* State 
+* Execution result 
 * Counter
-* Debug flag
+* Enable debugging 
+
+### Execution result 
+A port contains methods for setting and getting the result state of executed operators. 
+An operator can update the operator result state to signal the outcome of its execution.
+The use case for this is to support conditional execution of operators in a sequence.
+
 
 TODO: Describe the types of data in the ports, e.g. counter and successful...
 
