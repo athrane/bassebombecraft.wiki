@@ -91,6 +91,8 @@ Debugging is enabled by setting the flag:
 ```
   Ports ports = getInstance().enableDebug();;
 ```
+Enabling debugging is an intrusive feature since it will log a lot of information.
+
 
 ## Execution
 An operator and a ports object is executed using the `Operators2` class:
@@ -106,7 +108,7 @@ Prior to execution the ports objects should be configured by settings properties
 which are used as input by the operators when executed.
 
 ## Operators should not access the ports object directly 
-An operator is invoked with a ports object implmenting the `Ports` interface.
+An operator is invoked with a ports object implementing the `Ports` interface.
 The `Ports` interface implement getters and setter methods.
 
 These getter/setter methods should not be be used by operators.
