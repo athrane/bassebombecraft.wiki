@@ -69,7 +69,11 @@ public class SingleLoopIncreasingCounter2 implements Operator2 {
 ```
 
 ## Ports
-All ports are implemented by the `DefaultPorts` class which implements the `Ports` interface.
+A ports implements the `Ports` interface.
+
+Two ports implementation exists:
+* A generic `DefaultPorts` class.
+* A specific client side implementation `ClientPorts` to be used in conjunction with the client side operator execution class `ClientOperators2`. The purpose of the `ClientPorts` implementation is to allow it to define properties which isn't support server side from a class loading perspective, i.e. the classes aren't present in the server class path.
 
 The ports defines some basic properties to support different purposes:
 * Execution result 
