@@ -97,7 +97,7 @@ The counter can be updated by operators to implement counter semantics.
 A ports object contains a flag for enabling debugging.
 Debugging is enabled by setting the flag:
 ```
-  Ports ports = getInstance().enableDebug();;
+  Ports ports = getInstance().enableDebug();
 ```
 Enabling debugging is an intrusive feature since it will log a lot of information about the call stack and port contents.
 
