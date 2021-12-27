@@ -745,7 +745,7 @@ Example usage:
   };
 ```
 
-## AddEffect2
+## CloneEffect2
 Operator which clones a potion effect to a target entity.
 
 ### Ports
@@ -757,11 +757,20 @@ The operator requires these input ports:
 ### Example
 Example usage:
 ```
-return new Sequence2(
-  new IsNot2(new IsEffectActive2(fnGetTarget, CONTAGION_EFFECT.get())),
-  new CloneEffect2(fnGetTarget, getFnEffectInstance1()),
-  new AddEffect2(fnGetTarget, getBcSetEffectInstance1(), CONTAGION_EFFECT.get(), contagionEffectDuration.get(), contagionEffectAmplifier.get()),
-  new AddGraphicalEffectAtClient2(getFnGetEntity1(), getFnGetEntity2(), fnGetDuration, CONTAGION));
+static Supplier<Operator2> splAoeEffectOp2 = () -> {
+
+  // IsEffectActive2 + AddEffect2: HACK to type cast from entity to living entity
+  Function<Ports, LivingEntity> fnGetTarget = p -> (LivingEntity) applyV(getFnGetEntity2(), p);
+
+  // AddGraphicalEffectAtClient2: get effect duration from configuration
+  Function<Ports, Double> fnGetDuration = p -> contagionEffectDuration.get().doubleValue();
+
+  return new Sequence2(
+    new IsNot2(new IsEffectActive2(fnGetTarget, CONTAGION_EFFECT.get())),
+    new CloneEffect2(fnGetTarget, getFnEffectInstance1()),
+    new AddEffect2(fnGetTarget, getBcSetEffectInstance1(), CONTAGION_EFFECT.get(), contagionEffectDuration.get(), contagionEffectAmplifier.get()),
+    new AddGraphicalEffectAtClient2(getFnGetEntity1(), getFnGetEntity2(), fnGetDuration, CONTAGION));
+};
 ```
 
 # Sound operators
