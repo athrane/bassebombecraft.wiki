@@ -493,7 +493,7 @@ No ports are updated by the operator.
 Example usage:
 ```
   Ports ports = getInstance();
-  Operator2 op = new LogPort2();
+  Operator2 op = new LogPort2("My header");
   Operators2.run(ports, op);
 ```
 
