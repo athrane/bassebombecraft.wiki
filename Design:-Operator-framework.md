@@ -571,7 +571,7 @@ TODO: add example
 # Entity operators
 
 ## FindEntities2
-Operator which finds a set of `LivingEntity` within vicinity to a position.
+Operator which finds a set of `Entity` within vicinity to a position.
 
 The operator supports searching using filtering `Predicate` to eliminate found candidates.
 
@@ -606,7 +606,44 @@ Example usage:
   op = new FindEntities2(fnGetSourcePos, fnGetWorld, fnGetPredicate, fnGetRange, getBcSetEntities1());
   Operators2.run(ports, op);
 ```
- 
+
+## FindLivingEntities2
+Operator which finds a set of `LivingEntity` within vicinity to a position.
+
+The operator supports searching using filtering `Predicate` to eliminate found candidates.
+
+### Ports
+The operator requires these input ports:
+
+* Function to get position to search from.
+* Function to get world.
+* Function to get predicate for entity exclusion during entity search.
+* Function to get search range for entities.
+
+The operator requires these output ports:
+
+* Function to set the found entities in the port.
+
+### Example
+Example usage:
+```
+  // FindLivingEntities2: get source position from source entity
+  Function<Ports, BlockPos> fnGetSourcePos = p -> applyV(fnGetSource, p).getPosition();
+
+  // FindLivingEntities2: get world from source entity
+  Function<Ports, World> fnGetWorld = p -> applyV(fnGetSource, p).getEntityWorld();
+
+  // FindLivingEntities2: get function to create exclusion predicate using the true source entity
+  Function<Ports, Predicate<Entity>> fnGetPredicate = p -> hasDifferentIds(applyV(fnGetTrueSource, p));
+
+  // FindLivingEntities2: get search range from configuration
+  Function<Ports, Integer> fnGetRange = p -> electrocuteAoeRange.get().intValue();
+
+  Ports ports = getInstance();
+  op = new FindEntities2(fnGetSourcePos, fnGetWorld, fnGetPredicate, fnGetRange, getBcSetLivingEntities1());
+  Operators2.run(ports, op);
+```
+
 ## ApplyOperatorToEntity2
 Operator which applies all entity objects from the input set to embedded operator.
 Each entity in the input set are applied in sequence to the operator.
@@ -632,6 +669,33 @@ Example usage:
   Operator2 op = new ApplyOperatorToEntity2(getFnGetEntities1(), getBcSetEntity2(), aoeOp));
   Operators2.run(ports, op);
 ```
+
+## ApplyOperatorToLivingEntity2
+Operator which applies all living entity objects from the input set to embedded operator.
+Each living entity in the input set are applied in sequence to the operator.
+
+Any report of failed execution by the operator is ignored.
+
+The embedded operators are supplied using the constructor. 
+
+### Ports
+The operator requires these input ports:
+
+* Function to get the set of living entities that the operator is applied to.
+* Function to set the current living entity in the ports.
+
+The `Ports` object used to invoke the operator is (also) used to invoke the embedded operator. 
+An separate `Ports` instance isn't used to invoke the embedded operator.
+
+### Example
+Example usage:
+```
+  Ports ports = getInstance();
+  Operator2 aoeOp = new AddDamage2(getFnGetEntity1(), getFnGetEntity2(), 10);
+  Operator2 op = new ApplyOperatorToLivingEntity2(getFnGetLivingEntities1(), getBcSetLivingEntity1(), aoeOp));
+  Operators2.run(ports, op);
+```
+
 ## SetEntityAttribute2
 Operator which sets the value of an entity attribute.
 
