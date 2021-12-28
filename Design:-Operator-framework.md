@@ -879,9 +879,18 @@ The ports is supplied as constructor argument.
 
 The ports is reused for all invocations of the job (and thus the operator).
 
-## Reusable functions and predicates
-
+# Reusable functions and predicates
 The class `bassebombecraft.util.function.Predicates` implements reusable predicates.
 
+## Reusable functions
 The class `bassebombecraft.util.function.Functions` implements reusable functions.
+
+## getFnCastToEntity()
+The `getFnCastToEntity` function supports class cast of entities read from ports.
+This support creation of functions like this:
+```
+Function<Ports, Entity> fnCastToEntity = getFnGetLivingEntity1().andThen(getFnCastToEntity());`
+```
+
+
 
