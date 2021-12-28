@@ -42,7 +42,6 @@ These attributes are assigned:
 * `ATTACK_DAMAGE` is assigned to `PigEntity` in the `SpawnWarPig2` operator to support a more aggressive attack value. 
 * `ATTACK_DAMAGE` is assigned to `ParrotEntity` in the `SpawnAngryParrots` operator to support a more aggressive attack value. 
 
-
 # Accessing attributes
 The class `EntityUtils` contains methods accessing and settings entity attributes.
 
