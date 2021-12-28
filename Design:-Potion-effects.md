@@ -13,3 +13,6 @@ supports adding a potion effect to an entity.
 The operator [CloneEffect2](https://github.com/athrane/bassebombecraft/wiki/Design:-Operator-framework#cloneeffect2) 
 supports cloning a potion effect to a target entity. 
 
+The operator AddEffectAtClient2 supports adding a potion effect to an entity client side. 
+
+The operator RemoveEffectAtClient2 supports removing a potion effect from an entity client side. 
