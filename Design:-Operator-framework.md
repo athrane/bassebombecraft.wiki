@@ -886,7 +886,7 @@ The class `bassebombecraft.util.function.Predicates` implements reusable predica
 The class `bassebombecraft.util.function.Functions` implements reusable functions.
 
 ### getFnCastToEntity()
-The `getFnCastToEntity` function supports class cast of entities read from ports.
+The `getFnCastToEntity` function supports class cast of `LivingEntity` to `Entity`.
 This support creation of functions like this:
 ```
 Function<Ports, Entity> fnCastToEntity = getFnGetLivingEntity1().andThen(getFnCastToEntity());`
