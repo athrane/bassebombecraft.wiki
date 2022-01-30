@@ -1,4 +1,4 @@
-# Event handlers
+# Introduction
 This page documents the event handlers implemented in the mod.
 
 ## EntityAttributeEventHandler (logical server)
