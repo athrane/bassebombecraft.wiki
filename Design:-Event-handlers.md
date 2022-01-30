@@ -100,6 +100,18 @@ implements update of the server frequency repository.
 
 The `ServerTickEvent` is used to update the handler.
 
+## ProcessBlockDirectivesEventHandler (logical server)
+Class `bassebombecraft.event.block.ProcessBlockDirectivesEventHandler` 
+implements processing of BlockDirectives and spawning of particles.
+
+The `ServerTickEvent` is used to update the handler.
+
+## TemporaryBlockEventHandler (logical server)
+Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler` 
+implements processing of temporary BlockDirectives.
+
+The `ServerTickEvent` is used to update the handler.
+
 # Rendering event handlers
 Event handlers to support rendering in the client.
 
@@ -110,19 +122,6 @@ implements spawning of particles in the world.
 Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
 
 The `RenderWorldLastEvent` is used to update the handler.
-
-## ProcessBlockDirectivesEventHandler (logical server)
-Class `bassebombecraft.event.block.ProcessBlockDirectivesEventHandler` 
-implements processing of BlockDirectives and spawning of particles.
-
-The `ServerTickEvent` is used to update the handler.
-
-
-## TemporaryBlockEventHandler (logical server)
-Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler` 
-implements processing of temporary BlockDirectives.
-
-The `ServerTickEvent` is used to update the handler.
 
 ## TargetEventHandler (logical server)
 Class `bassebombecraft.event.entity.target.TargetEventHandler` 
