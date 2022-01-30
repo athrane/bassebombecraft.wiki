@@ -10,3 +10,8 @@ for notes on administration of the site.
 ## Technical documentation 
 
 Technical details regarding implementation of the mod can found on the pages in the Wiki sidebar.
+
+### Building the mod
+
+See [Building the mod](https://github.com/athrane/bassebombecraft/wiki/Building-the-mod)
+for information about how the mod is built using Gradle.
