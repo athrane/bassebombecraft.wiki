@@ -159,12 +159,12 @@ The class is used for definition of potions.
 Potions are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-# Registration of entities (projectiles)
+# Registration of entities
 Entities are registered using a `DeferredRegister`. 
 Currently only projectiles is the only kind of entities implemented in the mod.
 
 ## Registration of entities using deferred register
-The deferred register is defined in the class `RegisteredEntityTypes`.
+The deferred register is defined in the class `RegisteredEntities`.
 The class is used for definition of entities, i.e. projectiles.
 Projectiles are used at client and server.
 The deferred registry is initiated from the main mod class. 
