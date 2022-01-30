@@ -2,6 +2,7 @@
 This page documents the event handlers implemented in the mod.
 
 # Entity event handlers
+Event handlers to support logic for entities.
 
 ## EntityAttributeEventHandler (logical server)
 Class `bassebombecraft.event.entity.attribute.EntityAttributeEventHandler` 
@@ -33,7 +34,43 @@ The `PotionExpiryEvent` is used to update the handler.
 
 The handler only executes update logic if the event is received at the logical server.
 
+## IncreaseSizeEffectEventHandler (logical server)
+Class `bassebombecraft.event.potion.IncreaseSizeEffectEventHandler` 
+implements logic for the increase size potion effect.
+When `PotionExpiryEvent` is received at server side then the removal of the effect is sync'ed to the client side.
+
+The `PotionExpiryEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
+## ReceiveAggroEffectHandler (logical server)
+Class `bassebombecraft.event.potion.ReceiveAggroEffectHandler` 
+implements logic for the receive aggro potion effect.
+When `PotionExpiryEvent` is received at server side then the entity is killed if it is a decoy.
+
+The `PotionExpiryEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
+## ReflectEffectEventHandler (logical server)
+Class `bassebombecraft.event.potion.ReflectEffectEventHandler` 
+implements logic for the reflect potion effect.
+When `LivingDamageEvent` is received at server side then damage is reflected to attacker.
+
+The `LivingDamageEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
+## RespawnEventHandler (logical server)
+Class `bassebombecraft.event.item.RespawnEventHandler` 
+implements logic for the `RespawnIdolInventoryItem` which respawns any number of instances of a tagged and dead entity.
+
+The `LivingDeathEvent` is used to update the handler.
+
+The handler only executes update logic if the event is received at the logical server.
+
 # Repository event handlers
+Event handlers to support logic for mod repositories.
 
 ## DurationEventHandler (client)
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
@@ -63,14 +100,8 @@ implements update of the server frequency repository.
 
 The `ServerTickEvent` is used to update the handler.
 
-## IncreaseSizeEffectEventHandler (logical server)
-Class `bassebombecraft.event.potion.IncreaseSizeEffectEventHandler` 
-implements logic for the increase size potion effect.
-When `PotionExpiryEvent` is received at server side then the removal of the effect is sync'ed to the client side.
-
-The `PotionExpiryEvent` is used to update the handler.
-
-The handler only executes update logic if the event is received at the logical server.
+# Rendering event handlers
+Event handlers to support rendering in the client.
 
 ## ParticleRenderingEventHandler (client)
 Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
@@ -86,31 +117,6 @@ implements processing of BlockDirectives and spawning of particles.
 
 The `ServerTickEvent` is used to update the handler.
 
-## ReceiveAggroEffectHandler (logical server)
-Class `bassebombecraft.event.potion.ReceiveAggroEffectHandler` 
-implements logic for the receive aggro potion effect.
-When `PotionExpiryEvent` is received at server side then the entity is killed if it is a decoy.
-
-The `PotionExpiryEvent` is used to update the handler.
-
-The handler only executes update logic if the event is received at the logical server.
-
-## ReflectEffectEventHandler (logical server)
-Class `bassebombecraft.event.potion.ReflectEffectEventHandler` 
-implements logic for the reflect potion effect.
-When `LivingDamageEvent` is received at server side then damage is reflected to attacker.
-
-The `LivingDamageEvent` is used to update the handler.
-
-The handler only executes update logic if the event is received at the logical server.
-
-## RespawnEventHandler (logical server)
-Class `bassebombecraft.event.item.RespawnEventHandler` 
-implements logic for the `RespawnIdolInventoryItem` which respawns any number of instances of a tagged and dead entity.
-
-The `LivingDeathEvent` is used to update the handler.
-
-The handler only executes update logic if the event is received at the logical server.
 
 ## TemporaryBlockEventHandler (logical server)
 Class `bassebombecraft.event.block.temporary.TemporaryBlockEventHandler` 
