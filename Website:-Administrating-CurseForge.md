@@ -1,5 +1,5 @@
 
-# Main site
+# Main web site
 The main website is hosted at: [Curse](https://www.curseforge.com/minecraft/mc-mods/bassebombecraft).
 
 ## Images
