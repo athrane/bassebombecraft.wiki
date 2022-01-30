@@ -1,6 +1,8 @@
 # Introduction
 This page documents the event handlers implemented in the mod.
 
+# Entity event handlers
+
 ## EntityAttributeEventHandler (logical server)
 Class `bassebombecraft.event.entity.attribute.EntityAttributeEventHandler` 
 implements addition/registration of custom entity attributes to all entities. 
@@ -30,6 +32,8 @@ When `PotionExpiryEvent` is received at server side then the removal of the effe
 The `PotionExpiryEvent` is used to update the handler.
 
 The handler only executes update logic if the event is received at the logical server.
+
+# Repository event handlers
 
 ## DurationEventHandler (client)
 Class `bassebombecraft.client.event.duration.DurationEventHandler` 
