@@ -15,4 +15,6 @@ bassebombecraft.client.rendering.entity
 * EggProjectileEntityRenderer - Client side renderer for projectile `EggProjectileEntity`.
 * LightningProjectileEntityRenderer - Client side renderer for projectile `LightningProjectileEntity`.
 * LlamaProjectileEntityRenderer - Client side renderer for projectile `LlamaProjectileEntity`.
+
+TODO: Document on rendering page [Design: Rendering](https://github.com/athrane/bassebombecraft/wiki/Design:-Rendering)
 * 
