@@ -1,5 +1,5 @@
 
-# Projectiles 
+# Introdution
 This pages documents the implementation of projectiles in the mod.
 
 Projectiles are implemented in these packages:
