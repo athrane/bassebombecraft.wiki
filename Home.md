@@ -14,4 +14,4 @@ Technical details regarding implementation of the mod can found on the pages in 
 ### Building the mod
 
 See [Building the mod](https://github.com/athrane/bassebombecraft/wiki/Building-the-mod)
-for information about how the mod is built using Gradle.
+for information about how the mod is built using Gradle and GitHub pipelines.
