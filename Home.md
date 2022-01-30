@@ -27,7 +27,7 @@ form information about the created container image.
 
 ### Rendering
 
-Rendering is documented on the page [Design: Rendering](https://github.com/athrane/bassebombecraft/wiki/Design:-Rendering)
+Rendering is documented on the page [Design: Rendering](https://github.com/athrane/bassebombecraft/wiki/Design:-Rendering).
 
 ### Projectiles
  
