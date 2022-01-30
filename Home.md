@@ -16,7 +16,7 @@ Technical details regarding implementation of the mod can found on the pages in 
 See [Building the mod](https://github.com/athrane/bassebombecraft/wiki/Building-the-mod)
 for information about how the mod is built using Gradle and GitHub pipelines.
 
-## Debugging configuration
+### Debugging configuration
 
 See [Debugging configurations](https://github.com/athrane/bassebombecraft/wiki/Debugging-configurations)
 for information about debugging configurations used to debug the mod.
