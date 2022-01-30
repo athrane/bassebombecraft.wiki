@@ -112,17 +112,6 @@ implements processing of temporary BlockDirectives.
 
 The `ServerTickEvent` is used to update the handler.
 
-# Rendering event handlers
-Event handlers to support rendering in the client.
-
-## ParticleRenderingEventHandler (client)
-Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
-implements spawning of particles in the world.
-
-Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
-
-The `RenderWorldLastEvent` is used to update the handler.
-
 ## TargetEventHandler (logical server)
 Class `bassebombecraft.event.entity.target.TargetEventHandler` 
 implements management of targeted mobs:
@@ -151,6 +140,17 @@ The `PlayerLoggedInEvent` is used to update the handler for creation of team.
 The `PlayerLoggedOutEvent` is used to update the handler for disbanding of team.
 
 The handler only executes update logic if the event is received at the logical server.
+
+# Rendering event handlers
+Event handlers to support rendering in the client.
+
+## ParticleRenderingEventHandler (client)
+Class `bassebombecraft.client.event.particle.ParticleRenderingEventHandler` 
+implements spawning of particles in the world.
+
+Is registered as client side only, using the `@Mod.EventBusSubscriber(Dist.CLIENT)` annotation.
+
+The `RenderWorldLastEvent` is used to update the handler.
 
 ## ParticleFactoryRegistryEventHandler
 Class `bassebombecraft.client.event.particle.ParticleFactoryRegistryEventHandler` 
