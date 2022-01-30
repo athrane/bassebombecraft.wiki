@@ -1,4 +1,5 @@
 # Event handlers
+This page documents the event handlers implemented in the mod.
 
 ## EntityAttributeEventHandler (logical server)
 Class `bassebombecraft.event.entity.attribute.EntityAttributeEventHandler` 
