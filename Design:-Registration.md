@@ -159,6 +159,17 @@ The class is used for definition of potions.
 Potions are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
+# Registration of entities (projectiles)
+Entities are registered using a `DeferredRegister`. 
+Currently only projectiles is the only kind of entities implemented in the mod.
+
+## Registration of entities using deferred register
+The deferred register is defined in the class `RegisteredEntityTypes`.
+The class is used for definition of entities, i.e. projectiles.
+Projectiles are used at client and server.
+The deferred registry is initiated from the main mod class. 
+TODO: Implementation of the is defined by [Issue #902](https://github.com/athrane/bassebombecraft/issues/902)
+
 # Registration of custom entity attributes 
 Attributes are registered using a `DeferredRegister`. 
 
