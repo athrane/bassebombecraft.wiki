@@ -15,3 +15,8 @@ Technical details regarding implementation of the mod can found on the pages in 
 
 See [Building the mod](https://github.com/athrane/bassebombecraft/wiki/Building-the-mod)
 for information about how the mod is built using Gradle and GitHub pipelines.
+
+### Container image
+
+See [Container image](https://github.com/athrane/bassebombecraft/wiki/Container-image)
+form information about the created container image.
