@@ -16,7 +16,8 @@ TODO: Document on event handler pages
 TODO: Document on Registration page.
 
 ### bassebombecraft.client.rendering.entity
-Classes for 
+Classes for rendering entities, including projectiles
+
 * GenericCompositeProjectileEntityRenderer - Client side renderer for generic projectiles `GenericCompositeProjectileEntity`. This is a abstract super class for actual renderer implementations.
 * CircleProjectileEntityRenderer - Client side renderer for projectile `CircleProjectileEntity`. Extends `GenericCompositeProjectileEntityRenderer`.
 * EggProjectileEntityRenderer - Client side renderer for projectile `EggProjectileEntity`.
@@ -26,6 +27,13 @@ Classes for
 TODO: Document on rendering page [Design: Rendering](https://github.com/athrane/bassebombecraft/wiki/Design:-Rendering)
 
 ### bassebombecraft.entity.projectile
+Classes which implements server side logic for projectiles
 
-*
+### bassebombecraft.item.composite.projectile
+Classes for defining projectile item in inventory as an composite item.
 
+### bassebombecraft.operator.projectile
+Classes which implements operators which shoots projectiles.
+
+### bassebombecraft.projectile.action
+depricated classes 
