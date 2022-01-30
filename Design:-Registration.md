@@ -1,10 +1,10 @@
-# Registration
+# Introduction
+This page document the registration of objects in the modd.
 
-## Registration of particles
-
+# Registration of particles
 Particles are registered using a `DeferredRegister`. 
 
-### Registration of particles using deferred register
+## Registration of particles using deferred register
 The deferred register is defined in the class `RegisteredParticles`.
 The class is used for definition of particles.
 Particles are a client side thing only and control of the class loading should only be triggered when the deferred registry is initiated from the main mod class. The deferred initialisation is done at server and client (?!):
@@ -48,7 +48,7 @@ public class BassebombeCraft {
 }
 ```
 
-### Definition of particle type using registry object
+## Definition of particle type using registry object
 A `RegistryObject` is defined for each particle in the class `RegisteredParticles`:
 
 ```
@@ -60,7 +60,7 @@ public class RegisteredParticles {
 }
 ```
 
-### Implementation of particle factory
+## Implementation of particle factory
 A particle is implemented by sub classing `SpriteTexturedParticle` (along with a texture file and its textures).
 As part of the particle implementation it implements a factory class for creation of particle instances:
 
@@ -88,7 +88,7 @@ public class LightningParticle extends SpriteTexturedParticle {
 } 
 ```
 
-### Registration of the particle factory
+## Registration of the particle factory
 The event handler `ParticleFactoryRegistryEventHandler` listens for the `ParticleFactoryRegisterEvent` on the mod event bus.
 The event handler registers the particle factories:
 
@@ -104,10 +104,10 @@ public class ParticleFactoryRegistryEventHandler {
 }
 ```
 
-## Registration of containers
+# Registration of containers
 Containers are registered using a `DeferredRegister`. 
 
-### Registration of containers using deferred register
+## Registration of containers using deferred register
 The deferred register is defined in the class `RegisteredContainers`.
 The class is used for definition of containers.
 Particles are used at client and server.
@@ -123,46 +123,46 @@ public class RegisteredContainers {
 }
 ```
 
-## Registration of items
+# Registration of items
 Items are registered using a `DeferredRegister`. 
 
-### Registration of items using deferred register
+## Registration of items using deferred register
 The deferred register is defined in the class `RegisteredItems`.
 The class is used for definition of items.
 Items are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-## Registration of sounds 
+# Registration of sounds 
 Sounds are registered using a `DeferredRegister`. 
 
-### Registration of sounds using deferred register
+## Registration of sounds using deferred register
 The deferred register is defined in the class `RegisteredSounds`.
 The class is used for definition of sounds.
 Sounds are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-## Registration of effects 
+# Registration of effects 
 Effects are registered using a `DeferredRegister`. 
 
-### Registration of effects using deferred register
+## Registration of effects using deferred register
 The deferred register is defined in the class `RegisteredEffects`.
 The class is used for definition of effects.
 Effects are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-## Registration of potions
+# Registration of potions
 Potions are registered using a `DeferredRegister`. 
 
-### Registration of potions using deferred register
+## Registration of potions using deferred register
 The deferred register is defined in the class `RegisteredPotions`.
 The class is used for definition of potions.
 Potions are used at client and server.
 The deferred registry is initiated from the main mod class. 
 
-## Registration of custom entity attributes 
+# Registration of custom entity attributes 
 Attributes are registered using a `DeferredRegister`. 
 
-### Registration of attributes using deferred register
+## Registration of attributes using deferred register
 The deferred register is defined in the class `RegisteredAttributes`.
 The class is used for definition of custom entity attributes.
 Attributes are used at client and server.
