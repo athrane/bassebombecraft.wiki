@@ -14,10 +14,10 @@ The class contains rendering logic to when the projectile is updated client side
 
 # Registration of entities
 Projectiles are implemented as entities.
-See [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration#registration-of-entities)
+See the [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration#registration-of-entities)
 for information about registration of entities in the class `RegisteredEntities`.
 
---------------
+TODO: rewrite below...
 
 Projectiles are implemented in these packages:
 
