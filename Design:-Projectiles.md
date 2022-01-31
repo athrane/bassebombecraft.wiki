@@ -17,6 +17,8 @@ Projectiles are implemented as entities.
 See [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration#registration-of-entities)
 for information about registration of entities in the class `RegisteredEntities`.
 
+--------------
+
 Projectiles are implemented in these packages:
 
 ### bassebombecraft.event.projectile
