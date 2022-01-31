@@ -57,5 +57,14 @@ The operator renders a wire frame bounding box.
 # Renderers
 The set of renderer classes in the package `bassebombecraft.client.event.rendering` implements the renderer for items and effects.
 
-# Rendering effects
+# Rendering graphical effects
 `bassebombecraft.client.event.rendering.effect` 
+
+# Rendering particles
+`bassebombecraft.client.event.rendering.particle` 
+
+# Rendering types
+`bassebombecraft.client.rendering.rendertype` 
+
+
+
