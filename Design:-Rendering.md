@@ -2,7 +2,7 @@
 This pages documents the rendering code in the mod.
 
 # Rendering operators
-A set operators in the package `bassebombecraft.client.operator.rendering` implements the rendering primitives which should be (re)used for rendering in the mod.
+The set of operators in the package `bassebombecraft.client.operator.rendering` implements the rendering primitives which should be (re)used for rendering in the mod.
 
 ## InitColor2
 The operator creates an color interpolated between two colors.
@@ -53,4 +53,8 @@ Supports rendering of billboard text in the renderer instances handling processi
 
 ## RenderWireframeBoundingBox2
 The operator renders a wire frame bounding box.
+
+# Renderer 
+The set of renderer classes in the package `bassebombecraft.client.event.rendering` implements the renderer for items and effects.
+
 
