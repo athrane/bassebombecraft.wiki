@@ -778,6 +778,9 @@ static Supplier<Operator2> splAoeEffectOp2 = () -> {
 ## PlaySound2
 Operator which can play a sound effect.
 
+# Rendering operators
+The list of rendering operators can be found on the page: [Rendering operators](https://github.com/athrane/bassebombecraft/wiki/Design:-Rendering#rendering-operators)
+
 # Usage in items
 
 ## Books
