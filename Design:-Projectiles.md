@@ -36,4 +36,8 @@ Classes for defining projectile item in inventory as an composite item.
 Classes which implements operators which shoots projectiles.
 
 ### bassebombecraft.projectile.action
-depricated classes 
+deprecated classes 
+
+## ClientProxy
+The projectile renderer class is registered in the `ClientProxy`:
+`registerEntityRenderingHandler(LLAMA_PROJECTILE.get(), LlamaProjectileEntityRenderer::new);`
