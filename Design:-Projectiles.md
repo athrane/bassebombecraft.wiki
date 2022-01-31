@@ -6,6 +6,8 @@ This pages documents the implementation of projectiles in the mod.
 A projectile is implemented as an entity in the package `bassebombecraft.entity.projectile`.
 
 For composite magic the class `GenericCompositeProjectileEntity` is a central base class for implementation of projectiles.
+Most (all) other projectile implementations inherit from this class. 
+
 The class contains logic to process composite modifiers when the projectile is updated server side.
 
 The class contains rendering logic to when the projectile is updated client side.
