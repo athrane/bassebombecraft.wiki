@@ -2,18 +2,24 @@
 # Introdution
 This pages documents the implementation of projectiles in the mod.
 
+# Entities
+
+### bassebombecraft.entity.projectile
+Classes which implements server side logic for projectiles
+
+
+# Registration of entities
+Projectiles are implemented as entities.
+See [Registration page](https://github.com/athrane/bassebombecraft/wiki/Design:-Registration#registration-of-entities)
+for information about registration of entities in the class `RegisteredEntities`.
+
 Projectiles are implemented in these packages:
 
 ### bassebombecraft.event.projectile
 Classes for registration of entities and entity events:
-
-* EntityTypeRegistryEventHandler - Event handler for registration of entity types (projectiles).
-* RegisteredEntityTypes - Object holders for registered entity types. Entity types are registered in `EntityTypeRegistryEventHandler`.
 * ProjectileModifierEventHandler - Event handler for projectile modifier updates for composite items. The handler executes events SERVER side.
 
 TODO: Document on event handler pages
-
-TODO: Document on Registration page.
 
 ### bassebombecraft.client.rendering.entity
 Classes for rendering entities, including projectiles
@@ -26,8 +32,6 @@ Classes for rendering entities, including projectiles
 
 TODO: Document on rendering page [Design: Rendering](https://github.com/athrane/bassebombecraft/wiki/Design:-Rendering)
 
-### bassebombecraft.entity.projectile
-Classes which implements server side logic for projectiles
 
 ### bassebombecraft.item.composite.projectile
 Classes for defining projectile item in inventory as an composite item.
