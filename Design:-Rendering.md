@@ -35,5 +35,22 @@ The positions of the fire arc are stored as line vertexes in the ports.
 
 The operator reads the source from entity #1 and target from entity #2.
 
+## RenderLine2
+The operator renders a line.
+A vector array is read from ports during execution. The first vector is interpreted as the start of the line. Every subsequent entity is interpreted as a line vertex.
 
+## RenderLineWithDynamicColor2
+The operator renders a line with dynamic color.
+A vector array is read from ports during execution. The first vector is interpreted as the start of the line. Every subsequent entity is interpreted as a line vertex.
+
+## RenderMultiLineTextBillboard2
+The operator renders a text billboard wit multiple lines of text.
+Supports rendering of billboard text in the renderer instances handling processing the `RenderWorldLastEvent`.
+
+## RenderTextBillboard2 
+The operator renders a text billboard.
+Supports rendering of billboard text in the renderer instances handling processing the `RenderWorldLastEvent`.
+
+## RenderWireframeBoundingBox2
+The operator renders a wire frame bounding box.
 
