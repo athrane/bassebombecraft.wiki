@@ -6,7 +6,7 @@ The set of operators in the package `bassebombecraft.client.operator.rendering` 
 
 ## InitColor2
 The operator creates an color interpolated between two colors.
-The color is stored as a {@linkplain Vector4f} in the ports.
+The color is stored as a `Vector4f` in the ports.
 
 ## InitContagion2
 The operator creates a contagion effect
