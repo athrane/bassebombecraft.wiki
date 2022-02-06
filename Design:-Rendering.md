@@ -54,6 +54,14 @@ Supports rendering of billboard text in the renderer instances handling processi
 ## RenderWireframeBoundingBox2
 The operator renders a wire frame bounding box.
 
+## RenderItemStack2 
+The operator renders an ItemStack.
+Supports rendering of items in the renderer instances handling processing the `RenderGameOverlayEvent`.
+
+## RenderOverlayText2 
+The operator renders overlay text .
+Supports rendering of items in the renderer instances handling processing the `RenderGameOverlayEvent`.
+
 # Renderers
 The set of renderer classes in the package `bassebombecraft.client.event.rendering` implements the renderer for items and effects.
 
