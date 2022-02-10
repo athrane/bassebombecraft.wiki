@@ -62,6 +62,18 @@ Supports rendering of items in the renderer instances handling processing the `R
 The operator renders overlay text .
 Supports rendering of items in the renderer instances handling processing the `RenderGameOverlayEvent`.
 
+## CalculateRightBottomTextAnchor 
+The operator calculates the text position at right bottom of the screen based on the screen resolution and the length of the text.
+Supports calculation in the renderer instances handling processing the `RenderGameOverlayEvent`.
+
+Ports
+The operator requires these input ports:
+* Function to get message (to calculate message length from).
+* Function to get `RenderGameOverlayEvent`.
+
+The operator requires these output ports:
+* Function to set calculated text anchor. The text anchor is stored as a `Vector2f` in the ports.
+
 # Renderers
 The set of renderer classes in the package `bassebombecraft.client.event.rendering` implements the renderer for items and effects.
 
