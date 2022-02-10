@@ -58,9 +58,23 @@ The operator renders a wire frame bounding box.
 The operator renders an ItemStack.
 Supports rendering of items in the renderer instances handling processing the `RenderGameOverlayEvent`.
 
+### Ports
+The operator requires these input ports:
+
+* Function to get item stack.
+* Function to get `RenderGameOverlayEvent`.
+* Function Function to get text anchor .
+
 ## RenderOverlayText2 
 The operator renders overlay text .
 Supports rendering of items in the renderer instances handling processing the `RenderGameOverlayEvent`.
+
+### Ports
+The operator requires these input ports:
+
+* Function to get message.
+* Function to get `RenderGameOverlayEvent`.
+* Function Function to get text anchor .
 
 ## CalculateRightBottomTextAnchor 
 The operator calculates the text position at right bottom of the screen based on the screen resolution and the length of the text.
