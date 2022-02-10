@@ -66,7 +66,7 @@ Supports rendering of items in the renderer instances handling processing the `R
 The operator calculates the text position at right bottom of the screen based on the screen resolution and the length of the text.
 Supports calculation in the renderer instances handling processing the `RenderGameOverlayEvent`.
 
-Ports
+### Ports
 The operator requires these input ports:
 * Function to get message (to calculate message length from).
 * Function to get `RenderGameOverlayEvent`.
